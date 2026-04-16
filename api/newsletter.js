@@ -1,7 +1,7 @@
-const { getSQL } = require('./lib/db');
-const { requireAdmin } = require('./lib/auth');
-const { cors } = require('./lib/cors');
-const { isValidEmail } = require('./lib/sanitize');
+const { getSQL } = require('./_lib/db');
+const { requireAdmin } = require('./_lib/auth');
+const { cors } = require('./_lib/cors');
+const { isValidEmail } = require('./_lib/sanitize');
 
 module.exports = async function handler(req, res) {
   if (cors(req, res)) return;

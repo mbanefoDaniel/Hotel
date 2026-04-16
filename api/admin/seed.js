@@ -1,6 +1,6 @@
 const bcrypt = require('bcryptjs');
-const { getSQL } = require('../lib/db');
-const { cors } = require('../lib/cors');
+const { getSQL } = require('../_lib/db');
+const { cors } = require('../_lib/cors');
 
 module.exports = async function handler(req, res) {
   if (cors(req, res)) return;

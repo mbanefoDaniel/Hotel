@@ -1,5 +1,5 @@
-const { requireAdmin } = require('../lib/auth');
-const { cors } = require('../lib/cors');
+const { requireAdmin } = require('../_lib/auth');
+const { cors } = require('../_lib/cors');
 
 module.exports = async function handler(req, res) {
   if (cors(req, res)) return;
