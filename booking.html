@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Your Stay — Grand Luxe Hotel</title>
+  <meta name="description" content="Book your luxury stay at Grand Luxe Hotel. Choose from elegant rooms and suites for an unforgettable experience.">
+  <meta property="og:title" content="Book Your Stay — Grand Luxe Hotel">
+  <meta property="og:description" content="Book your luxury stay at Grand Luxe Hotel. Choose from elegant rooms and suites for an unforgettable experience.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200&h=630&fit=crop">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to content</a>
+
+  <!-- Navigation hidden on booking page -->
+  <nav class="nav nav--scrolled" id="mainNav" style="display:none;">
+    <a href="index.html" class="nav__logo">
+      <span class="nav__logo-main">Grand Luxe</span>
+      <span class="nav__logo-sub">Hotel &amp; Resort</span>
+    </a>
+    <div class="nav__links" id="navLinks">
+      <a href="index.html" class="nav__link">Home</a>
+      <a href="rooms.html" class="nav__link">Rooms</a>
+      <a href="dining.html" class="nav__link">Dining</a>
+      <a href="spa.html" class="nav__link">Spa</a>
+      <a href="gallery.html" class="nav__link">Gallery</a>
+      <a href="contact.html" class="nav__link">Contact</a>
+      <a href="booking.html" class="nav__book-btn">Book Now</a>
+    </div>
+    <button class="nav__toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <main class="booking-page" id="main-content">
+    <!-- Booking Header -->
+    <div class="booking-page__header">
+      <a href="index.html" class="booking-page__brand">Grand Luxe</a>
+      <a href="index.html" class="booking-page__back">← Back to Website</a>
+    </div>
+
+    <!-- Step Indicator -->
+    <div class="booking-steps">
+      <div class="booking-step active" data-step="1">
+        <span class="booking-step__number">1</span>
+        <span class="booking-step__label">Select Room</span>
+      </div>
+      <div class="booking-step" data-step="2">
+        <span class="booking-step__number">2</span>
+        <span class="booking-step__label">Guest Details</span>
+      </div>
+      <div class="booking-step" data-step="3">
+        <span class="booking-step__number">3</span>
+        <span class="booking-step__label">Confirmation</span>
+      </div>
+    </div>
+
+    <!-- Search / Date Bar -->
+    <div class="booking-search">
+      <div class="booking-search__inner">
+        <div class="booking-search__field">
+          <label class="booking-search__label" for="bookCheckIn">Check-In</label>
+          <input class="booking-search__input" type="date" id="bookCheckIn">
+        </div>
+        <div class="booking-search__divider"></div>
+        <div class="booking-search__field">
+          <label class="booking-search__label" for="bookCheckOut">Check-Out</label>
+          <input class="booking-search__input" type="date" id="bookCheckOut">
+        </div>
+        <div class="booking-search__divider"></div>
+        <div class="booking-search__field">
+          <label class="booking-search__label" for="bookGuests">Guests</label>
+          <select class="booking-search__input" id="bookGuests">
+            <option value="1">1 Guest</option>
+            <option value="2" selected>2 Guests</option>
+            <option value="3">3 Guests</option>
+            <option value="4">4 Guests</option>
+          </select>
+        </div>
+        <div class="booking-search__nights" id="nightsDisplay">1 Night</div>
+      </div>
+    </div>
+
+    <div class="booking-page__main">
+      <!-- Step 1: Room Selection -->
+      <div class="booking-panel active" data-step="1">
+        <div class="booking-panel__header">
+          <h2 class="booking-panel__title">Choose Your Room</h2>
+          <p class="booking-panel__subtitle">Select from our collection of luxurious accommodations</p>
+        </div>
+        <div class="booking-rooms" id="roomsList">
+          <div class="booking-rooms__loading">
+            <div class="booking-rooms__spinner"></div>
+            <p>Loading available rooms...</p>
+          </div>
+        </div>
+        <div class="booking-panel__actions" style="margin-top:24px;text-align:right;">
+          <button class="btn btn--primary" id="toStep2" disabled>Continue to Details →</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Guest Details -->
+      <div class="booking-panel" data-step="2">
+        <div class="booking-panel__header">
+          <h2 class="booking-panel__title">Guest Information</h2>
+          <p class="booking-panel__subtitle">Please fill in your details to complete the reservation</p>
+        </div>
+
+        <!-- Selected room summary card -->
+        <div class="booking-selected-room" id="selectedRoomCard" style="display:none;">
+          <div class="booking-selected-room__img" id="selectedRoomImg"></div>
+          <div class="booking-selected-room__info">
+            <h3 id="selectedRoomName"></h3>
+            <div class="booking-selected-room__meta">
+              <span id="selectedRoomDates"></span>
+              <span>·</span>
+              <span id="selectedRoomNights"></span>
+              <span>·</span>
+              <span id="selectedRoomGuests"></span>
+            </div>
+          </div>
+          <div class="booking-selected-room__price">
+            <span class="booking-selected-room__total" id="selectedRoomTotal">$0</span>
+            <span class="booking-selected-room__unit">total</span>
+          </div>
+        </div>
+
+        <form id="bookingForm" class="booking-form">
+          <div class="booking-form__row">
+            <div class="contact-form__group">
+              <label class="contact-form__label" for="guestName">Full Name *</label>
+              <input class="contact-form__input" type="text" id="guestName" required placeholder="John Smith">
+            </div>
+            <div class="contact-form__group">
+              <label class="contact-form__label" for="guestEmail">Email Address *</label>
+              <input class="contact-form__input" type="email" id="guestEmail" required placeholder="john@example.com">
+            </div>
+          </div>
+          <div class="booking-form__row">
+            <div class="contact-form__group">
+              <label class="contact-form__label" for="guestPhone">Phone Number</label>
+              <input class="contact-form__input" type="tel" id="guestPhone" placeholder="+1 (555) 000-0000">
+            </div>
+            <div class="contact-form__group">
+              <label class="contact-form__label" for="guestCountry">Country</label>
+              <input class="contact-form__input" type="text" id="guestCountry" placeholder="United States">
+            </div>
+          </div>
+          <div class="contact-form__group">
+            <label class="contact-form__label" for="guestRequests">Special Requests (optional)</label>
+            <textarea class="contact-form__textarea" id="guestRequests" rows="3" placeholder="Extra pillows, airport transfer, dietary requirements..."></textarea>
+          </div>
+          <div class="booking-form__footer">
+            <button type="button" class="btn btn--outline-dark" id="backToStep1">← Back to Rooms</button>
+            <button type="submit" class="btn btn--primary" id="submitBooking">Complete Reservation</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Step 3: Confirmation -->
+      <div class="booking-panel" data-step="3">
+        <div class="booking-confirmation">
+          <div class="booking-confirmation__icon">✓</div>
+          <h2>Reservation Confirmed</h2>
+          <p class="booking-confirmation__subtitle">Thank you for choosing Grand Luxe Hotel</p>
+          <div class="booking-confirmation__code" id="confCode">—</div>
+          <div class="booking-confirmation__details">
+            <div class="booking-confirmation__detail">
+              <span class="booking-confirmation__detail-label">Room</span>
+              <span class="booking-confirmation__detail-value" id="confRoom">—</span>
+            </div>
+            <div class="booking-confirmation__detail">
+              <span class="booking-confirmation__detail-label">Check-In</span>
+              <span class="booking-confirmation__detail-value" id="confCheckIn">—</span>
+            </div>
+            <div class="booking-confirmation__detail">
+              <span class="booking-confirmation__detail-label">Check-Out</span>
+              <span class="booking-confirmation__detail-value" id="confCheckOut">—</span>
+            </div>
+            <div class="booking-confirmation__detail">
+              <span class="booking-confirmation__detail-label">Duration</span>
+              <span class="booking-confirmation__detail-value" id="confNights">—</span>
+            </div>
+            <div class="booking-confirmation__detail">
+              <span class="booking-confirmation__detail-label">Guests</span>
+              <span class="booking-confirmation__detail-value" id="confGuests">—</span>
+            </div>
+            <div class="booking-confirmation__detail">
+              <span class="booking-confirmation__detail-label">Total</span>
+              <span class="booking-confirmation__detail-value" id="confTotal">—</span>
+            </div>
+          </div>
+          <p class="booking-confirmation__note">A confirmation email has been sent to your email address.</p>
+          <div class="booking-confirmation__actions">
+            <button class="btn btn--outline-dark" id="printConfirmation">🖨 Print</button>
+            <button class="btn btn--primary" id="newBooking">Book Another Room</button>
+            <a href="index.html" class="btn btn--outline-dark">Back to Website</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Summary Bar -->
+    <div class="booking-summary-bar" id="summaryBar">
+      <span>🏨 <strong id="summaryRoom">—</strong></span>
+      <span>📅 <strong id="summaryDates">—</strong></span>
+      <span>🌙 <strong id="summaryNights">—</strong></span>
+      <span class="booking-summary-bar__total">💰 <strong id="summaryTotal">—</strong></span>
+    </div>
+  </main>
+
+  <!-- Powered by line -->
+  <div style="text-align:center;padding:16px;font-size:0.7rem;color:#bbb;letter-spacing:0.5px;">
+    Powered by Grand Luxe Reservations
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>

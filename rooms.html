@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rooms & Suites — Grand Luxe Hotel</title>
+  <meta name="description" content="Discover our exquisite collection of rooms and suites at Grand Luxe Hotel. Each space is a masterpiece of luxury design.">
+  <meta property="og:title" content="Rooms & Suites — Grand Luxe Hotel">
+  <meta property="og:description" content="Discover our exquisite collection of rooms and suites at Grand Luxe Hotel. Each space is a masterpiece of luxury design.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1200&h=630&fit=crop">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to content</a>
+
+  <!-- Page Loader -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader__content">
+      <div class="loader__logo">Grand Luxe</div>
+      <div class="loader__bar"></div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="mainNav">
+    <a href="index.html" class="nav__logo">
+      <span class="nav__logo-main">Grand Luxe</span>
+      <span class="nav__logo-sub">Hotel &amp; Resort</span>
+    </a>
+    <div class="nav__links" id="navLinks">
+      <a href="index.html" class="nav__link">Home</a>
+      <a href="rooms.html" class="nav__link nav__link--active">Rooms</a>
+      <a href="dining.html" class="nav__link">Dining</a>
+      <a href="spa.html" class="nav__link">Spa</a>
+      <a href="gallery.html" class="nav__link">Gallery</a>
+      <a href="contact.html" class="nav__link">Contact</a>
+      <a href="booking.html" class="nav__book-btn">Book Now</a>
+    </div>
+    <button class="nav__toggle" id="navToggle" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Page Hero -->
+  <section class="page-hero" id="main-content">
+    <div class="page-hero__bg">
+      <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1920&h=1080&fit=crop&q=80" alt="Luxury Suite">
+    </div>
+    <div class="page-hero__overlay"></div>
+    <div class="page-hero__content">
+      <p class="page-hero__label">Accommodations</p>
+      <h1 class="page-hero__title">Rooms &amp; Suites</h1>
+      <p class="page-hero__subtitle">Where refined elegance meets absolute comfort</p>
+    </div>
+  </section>
+
+  <!-- Rooms Filter & List -->
+  <section class="section">
+    <div class="rooms-filter reveal">
+      <button class="rooms-filter__btn active" data-filter="all">All Rooms</button>
+      <button class="rooms-filter__btn" data-filter="deluxe">Deluxe</button>
+      <button class="rooms-filter__btn" data-filter="suite">Suites</button>
+      <button class="rooms-filter__btn" data-filter="penthouse">Penthouse</button>
+    </div>
+
+    <div class="rooms-list">
+      <!-- Room 1 -->
+      <div class="room-detail reveal" data-category="deluxe">
+        <div class="room-detail__image">
+          <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=700&h=500&fit=crop&q=80" alt="Grand Deluxe Room">
+        </div>
+        <div class="room-detail__body">
+          <span class="room-detail__category">Deluxe</span>
+          <h3 class="room-detail__name">Grand Deluxe Room</h3>
+          <p class="room-detail__text">
+            Elegantly appointed with custom furnishings, marble bathroom, and floor-to-ceiling windows offering stunning city views.
+          </p>
+          <div class="room-detail__amenities">
+            <span class="room-detail__amenity">45 m²</span>
+            <span class="room-detail__amenity">King Bed</span>
+            <span class="room-detail__amenity">City View</span>
+            <span class="room-detail__amenity">Rain Shower</span>
+          </div>
+          <div class="room-detail__footer">
+            <div class="room-detail__price">$450 <span>/ night</span></div>
+            <a href="booking.html?room=grand-deluxe" class="btn btn--primary" style="padding:12px 24px;font-size:0.7rem;">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 2 -->
+      <div class="room-detail reveal" data-category="deluxe">
+        <div class="room-detail__image">
+          <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=700&h=500&fit=crop&q=80" alt="Superior Deluxe">
+        </div>
+        <div class="room-detail__body">
+          <span class="room-detail__category">Deluxe</span>
+          <h3 class="room-detail__name">Superior Deluxe Room</h3>
+          <p class="room-detail__text">
+            A spacious retreat featuring a separate sitting area, premium bedding, and a luxurious soaking tub with garden views.
+          </p>
+          <div class="room-detail__amenities">
+            <span class="room-detail__amenity">55 m²</span>
+            <span class="room-detail__amenity">King Bed</span>
+            <span class="room-detail__amenity">Garden View</span>
+            <span class="room-detail__amenity">Bathtub</span>
+          </div>
+          <div class="room-detail__footer">
+            <div class="room-detail__price">$580 <span>/ night</span></div>
+            <a href="booking.html?room=superior-deluxe" class="btn btn--primary" style="padding:12px 24px;font-size:0.7rem;">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 3 -->
+      <div class="room-detail reveal" data-category="suite">
+        <div class="room-detail__image">
+          <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=700&h=500&fit=crop&q=80" alt="Premier Suite">
+        </div>
+        <div class="room-detail__body">
+          <span class="room-detail__category">Suite</span>
+          <h3 class="room-detail__name">Premier Suite</h3>
+          <p class="room-detail__text">
+            An expansive suite with distinct living and sleeping areas, walk-in closet, dual vanity bathroom, and panoramic skyline views.
+          </p>
+          <div class="room-detail__amenities">
+            <span class="room-detail__amenity">72 m²</span>
+            <span class="room-detail__amenity">Living Room</span>
+            <span class="room-detail__amenity">Panoramic</span>
+            <span class="room-detail__amenity">Butler</span>
+          </div>
+          <div class="room-detail__footer">
+            <div class="room-detail__price">$780 <span>/ night</span></div>
+            <a href="booking.html?room=premier-suite" class="btn btn--primary" style="padding:12px 24px;font-size:0.7rem;">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 4 -->
+      <div class="room-detail reveal" data-category="suite">
+        <div class="room-detail__image">
+          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=700&h=500&fit=crop&q=80" alt="Executive Suite">
+        </div>
+        <div class="room-detail__body">
+          <span class="room-detail__category">Suite</span>
+          <h3 class="room-detail__name">Executive Suite</h3>
+          <p class="room-detail__text">
+            Designed for the distinguished traveler, featuring a private study, Nespresso machine, premium minibar, and a marble en-suite.
+          </p>
+          <div class="room-detail__amenities">
+            <span class="room-detail__amenity">85 m²</span>
+            <span class="room-detail__amenity">Private Study</span>
+            <span class="room-detail__amenity">Park View</span>
+            <span class="room-detail__amenity">Minibar</span>
+          </div>
+          <div class="room-detail__footer">
+            <div class="room-detail__price">$950 <span>/ night</span></div>
+            <a href="booking.html?room=executive-suite" class="btn btn--primary" style="padding:12px 24px;font-size:0.7rem;">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 5 -->
+      <div class="room-detail reveal" data-category="penthouse">
+        <div class="room-detail__image">
+          <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=700&h=500&fit=crop&q=80" alt="Royal Penthouse">
+        </div>
+        <div class="room-detail__body">
+          <span class="room-detail__category">Penthouse</span>
+          <h3 class="room-detail__name">Royal Penthouse</h3>
+          <p class="room-detail__text">
+            The crown jewel of Grand Luxe. A private terrace, grand piano, personal butler, and 360-degree views of the city skyline.
+          </p>
+          <div class="room-detail__amenities">
+            <span class="room-detail__amenity">120 m²</span>
+            <span class="room-detail__amenity">Terrace</span>
+            <span class="room-detail__amenity">360° View</span>
+            <span class="room-detail__amenity">Butler</span>
+          </div>
+          <div class="room-detail__footer">
+            <div class="room-detail__price">$1,450 <span>/ night</span></div>
+            <a href="booking.html?room=royal-penthouse" class="btn btn--primary" style="padding:12px 24px;font-size:0.7rem;">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 6 -->
+      <div class="room-detail reveal" data-category="penthouse">
+        <div class="room-detail__image">
+          <img src="https://images.unsplash.com/photo-1602002418816-5c0aeef426aa?w=700&h=500&fit=crop&q=80" alt="Presidential Suite">
+        </div>
+        <div class="room-detail__body">
+          <span class="room-detail__category">Penthouse</span>
+          <h3 class="room-detail__name">Presidential Suite</h3>
+          <p class="room-detail__text">
+            An iconic two-story suite with private dining room, heated plunge pool, home cinema, and dedicated service team.
+          </p>
+          <div class="room-detail__amenities">
+            <span class="room-detail__amenity">200 m²</span>
+            <span class="room-detail__amenity">Plunge Pool</span>
+            <span class="room-detail__amenity">Cinema</span>
+            <span class="room-detail__amenity">2 Floors</span>
+          </div>
+          <div class="room-detail__footer">
+            <div class="room-detail__price">$2,800 <span>/ night</span></div>
+            <a href="booking.html?room=presidential-suite" class="btn btn--primary" style="padding:12px 24px;font-size:0.7rem;">Book Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="parallax-section" data-parallax>
+    <div class="parallax-section__bg">
+      <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1920&h=800&fit=crop&q=80" alt="Hotel at Dusk">
+    </div>
+    <div class="parallax-section__overlay"></div>
+    <div class="parallax-section__content reveal">
+      <h2 class="parallax-section__title">Need Help Choosing?</h2>
+      <p class="parallax-section__text">
+        Our reservations team is available 24/7 to help you find. the perfect room for your stay.
+      </p>
+      <a href="contact.html" class="btn btn--primary">Contact Us</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__top">
+      <div>
+        <div class="footer__brand-name">Grand Luxe</div>
+        <p class="footer__brand-text">A century of uncompromising luxury.</p>
+        <div class="footer__social">
+          <a href="#" class="footer__social-link" aria-label="Facebook">f</a>
+          <a href="#" class="footer__social-link" aria-label="Instagram">in</a>
+          <a href="#" class="footer__social-link" aria-label="Twitter">tw</a>
+          <a href="#" class="footer__social-link" aria-label="LinkedIn">li</a>
+        </div>
+      </div>
+      <div>
+        <h5 class="footer__heading">Quick Links</h5>
+        <a href="rooms.html" class="footer__link">Rooms & Suites</a>
+        <a href="dining.html" class="footer__link">Dining</a>
+        <a href="spa.html" class="footer__link">Spa & Wellness</a>
+        <a href="gallery.html" class="footer__link">Gallery</a>
+        <a href="contact.html" class="footer__link">Contact</a>
+      </div>
+      <div>
+        <h5 class="footer__heading">Services</h5>
+        <a href="services.html#concierge" class="footer__link">Concierge</a>
+        <a href="services.html#airport-transfer" class="footer__link">Airport Transfer</a>
+        <a href="services.html#private-events" class="footer__link">Private Events</a>
+        <a href="services.html#gift-cards" class="footer__link">Gift Cards</a>
+        <a href="services.html#loyalty" class="footer__link">Loyalty Program</a>
+      </div>
+      <div>
+        <h5 class="footer__heading">Contact</h5>
+        <a href="#" class="footer__link">1 Grand Boulevard<br>New York, NY 10001</a>
+        <a href="tel:+12125551924" class="footer__link">+1 (212) 555-1924</a>
+        <a href="mailto:reservations@grandluxe.com" class="footer__link">reservations@grandluxe.com</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copyright">&copy; 2024 Grand Luxe Hotel. All rights reserved.</p>
+      <div class="footer__bottom-links">
+        <a href="#" class="footer__bottom-link">Privacy Policy</a>
+        <a href="#" class="footer__bottom-link">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

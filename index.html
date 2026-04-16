@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grand Luxe Hotel — Timeless Luxury, Redefined</title>
+  <meta name="description" content="Experience unparalleled luxury at Grand Luxe Hotel. A cinematic escape where elegance meets modern sophistication.">
+  <meta property="og:title" content="Grand Luxe Hotel — Timeless Luxury, Redefined">
+  <meta property="og:description" content="Experience unparalleled luxury at Grand Luxe Hotel. A cinematic escape where elegance meets modern sophistication.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200&h=630&fit=crop">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to content</a>
+
+  <!-- Page Loader -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader__content">
+      <div class="loader__logo">Grand Luxe</div>
+      <div class="loader__bar"></div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="mainNav">
+    <a href="index.html" class="nav__logo">
+      <span class="nav__logo-main">Grand Luxe</span>
+      <span class="nav__logo-sub">Hotel &amp; Resort</span>
+    </a>
+    <div class="nav__links" id="navLinks">
+      <a href="index.html" class="nav__link nav__link--active">Home</a>
+      <a href="rooms.html" class="nav__link">Rooms</a>
+      <a href="dining.html" class="nav__link">Dining</a>
+      <a href="spa.html" class="nav__link">Spa</a>
+      <a href="gallery.html" class="nav__link">Gallery</a>
+      <a href="contact.html" class="nav__link">Contact</a>
+      <a href="booking.html" class="nav__book-btn">Book Now</a>
+    </div>
+    <button class="nav__toggle" id="navToggle" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero cinematic-bars" id="main-content">
+    <div class="hero__bg">
+      <img class="hero__bg-image" src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1920&h=1080&fit=crop&q=80" alt="Grand Luxe Hotel Exterior">
+    </div>
+    <div class="hero__overlay"></div>
+    <div class="hero__vignette"></div>
+    <div class="hero__content">
+      <p class="hero__tagline">Since 1924 — A Legacy of Elegance</p>
+      <h1 class="hero__title">
+        Where Dreams Meet
+        <span>Timeless Luxury</span>
+      </h1>
+      <p class="hero__subtitle">
+        Nestled in the heart of the city, Grand Luxe offers an extraordinary sanctuary
+        where every moment is crafted to perfection.
+      </p>
+      <div class="hero__actions">
+        <a href="rooms.html" class="btn btn--primary">Explore Rooms</a>
+        <a href="#about" class="btn btn--outline">Our Story</a>
+      </div>
+    </div>
+    <div class="hero__scroll">
+      <span class="hero__scroll-text">Scroll</span>
+      <div class="hero__scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- Booking Widget -->
+  <div class="booking-widget">
+    <div class="booking-widget__inner reveal">
+      <div class="booking-widget__field">
+        <label class="booking-widget__label" for="checkIn">Check In</label>
+        <input class="booking-widget__input" type="date" id="checkIn">
+      </div>
+      <div class="booking-widget__field">
+        <label class="booking-widget__label" for="checkOut">Check Out</label>
+        <input class="booking-widget__input" type="date" id="checkOut">
+      </div>
+      <div class="booking-widget__field">
+        <label class="booking-widget__label" for="guests">Guests</label>
+        <select class="booking-widget__input" id="guests">
+          <option>1 Adult</option>
+          <option>2 Adults</option>
+          <option>2 Adults, 1 Child</option>
+          <option>2 Adults, 2 Children</option>
+        </select>
+      </div>
+      <div class="booking-widget__field">
+        <label class="booking-widget__label" for="roomType">Room Type</label>
+        <select class="booking-widget__input" id="roomType">
+          <option>Deluxe Room</option>
+          <option>Premier Suite</option>
+          <option>Royal Suite</option>
+          <option>Presidential Suite</option>
+        </select>
+      </div>
+      <button class="btn btn--primary booking-widget__btn">Check Availability</button>
+    </div>
+  </div>
+
+  <!-- About / Intro Section -->
+  <section class="section" id="about">
+    <div class="intro">
+      <div class="intro__image-wrap reveal reveal--left">
+        <img class="intro__image" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&h=1000&fit=crop&q=80" alt="Hotel Lobby">
+        <div class="intro__image-accent"></div>
+      </div>
+      <div class="intro__content reveal reveal--right">
+        <span class="intro__eyebrow">Our Story</span>
+        <h2 class="intro__title">A Century of Impeccable Hospitality</h2>
+        <p class="intro__text">
+          For over a century, Grand Luxe has been the definitive address for discerning
+          travelers seeking the extraordinary. Our heritage is woven into every marble
+          corridor, every carefully curated suite, and every moment of personalized service.
+        </p>
+        <p class="intro__text">
+          From the grand lobby adorned with crystal chandeliers to the serene rooftop
+          gardens overlooking the city skyline, every space tells a story of refinement
+          and artistry.
+        </p>
+        <p class="intro__signature">— The Grand Luxe Family</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Rooms -->
+  <section class="section section--cream">
+    <div class="section__header reveal">
+      <span class="section__label">Accommodations</span>
+      <h2 class="section__title">Exquisite Rooms &amp; Suites</h2>
+      <div class="section__divider"></div>
+      <p class="section__desc">
+        Each room is a masterpiece — designed to envelop you in comfort while
+        celebrating the art of luxury living.
+      </p>
+    </div>
+    <div class="rooms-grid">
+      <div class="room-card reveal reveal-delay-1">
+        <div class="room-card__image-wrap">
+          <img class="room-card__image" src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=600&h=800&fit=crop&q=80" alt="Deluxe Room">
+          <div class="room-card__overlay"></div>
+        </div>
+        <div class="room-card__content">
+          <span class="room-card__category">Deluxe</span>
+          <h3 class="room-card__name">Grand Deluxe Room</h3>
+          <p class="room-card__price">From <strong>$450</strong> / night</p>
+          <div class="room-card__details">
+            <span class="room-card__detail">45 m²</span>
+            <span class="room-card__detail">King Bed</span>
+            <span class="room-card__detail">City View</span>
+          </div>
+        </div>
+      </div>
+      <div class="room-card reveal reveal-delay-2">
+        <div class="room-card__image-wrap">
+          <img class="room-card__image" src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=600&h=800&fit=crop&q=80" alt="Premier Suite">
+          <div class="room-card__overlay"></div>
+        </div>
+        <div class="room-card__content">
+          <span class="room-card__category">Suite</span>
+          <h3 class="room-card__name">Premier Suite</h3>
+          <p class="room-card__price">From <strong>$780</strong> / night</p>
+          <div class="room-card__details">
+            <span class="room-card__detail">72 m²</span>
+            <span class="room-card__detail">Living Area</span>
+            <span class="room-card__detail">Panoramic</span>
+          </div>
+        </div>
+      </div>
+      <div class="room-card reveal reveal-delay-3">
+        <div class="room-card__image-wrap">
+          <img class="room-card__image" src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600&h=800&fit=crop&q=80" alt="Royal Suite">
+          <div class="room-card__overlay"></div>
+        </div>
+        <div class="room-card__content">
+          <span class="room-card__category">Royal</span>
+          <h3 class="room-card__name">Royal Penthouse</h3>
+          <p class="room-card__price">From <strong>$1,450</strong> / night</p>
+          <div class="room-card__details">
+            <span class="room-card__detail">120 m²</span>
+            <span class="room-card__detail">Private Terrace</span>
+            <span class="room-card__detail">Butler</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-40 reveal">
+      <a href="rooms.html" class="btn btn--dark">View All Rooms</a>
+    </div>
+  </section>
+
+  <!-- Cinematic Parallax Break -->
+  <section class="parallax-section" data-parallax>
+    <div class="parallax-section__bg">
+      <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=1920&h=1080&fit=crop&q=80" alt="Hotel Pool at Sunset">
+    </div>
+    <div class="parallax-section__overlay"></div>
+    <div class="parallax-section__content reveal">
+      <h2 class="parallax-section__title">An Experience Beyond Compare</h2>
+      <p class="parallax-section__text">
+        Every detail has been considered. Every moment, choreographed.
+        Welcome to a world where luxury is not a destination — it's a journey.
+      </p>
+      <a href="spa.html" class="btn btn--primary">Discover Wellness</a>
+    </div>
+  </section>
+
+  <!-- Experiences Grid -->
+  <section class="section" style="padding-left:0;padding-right:0;">
+    <div class="section__header reveal" style="padding: 0 60px;">
+      <span class="section__label">Experiences</span>
+      <h2 class="section__title">Curated for the Extraordinary</h2>
+      <div class="section__divider"></div>
+    </div>
+    <div class="experiences-grid">
+      <a href="dining.html" class="experience reveal reveal--left">
+        <img class="experience__image" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&h=600&fit=crop&q=80" alt="Fine Dining">
+        <div class="experience__overlay"></div>
+        <div class="experience__content">
+          <span class="experience__label">Culinary</span>
+          <h3 class="experience__title">World-Class Dining</h3>
+          <p class="experience__text">
+            Three signature restaurants, each a destination.
+            From Michelin-starred fine dining to casual rooftop cuisine.
+          </p>
+          <span class="experience__arrow">Explore →</span>
+        </div>
+      </a>
+      <a href="spa.html" class="experience reveal reveal--right">
+        <img class="experience__image" src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=900&h=600&fit=crop&q=80" alt="Spa & Wellness">
+        <div class="experience__overlay"></div>
+        <div class="experience__content">
+          <span class="experience__label">Wellness</span>
+          <h3 class="experience__title">The Grand Spa</h3>
+          <p class="experience__text">
+            A holistic sanctuary spanning 2,000 square metres.
+            Ancient therapies meet modern science.
+          </p>
+          <span class="experience__arrow">Explore →</span>
+        </div>
+      </a>
+      <a href="gallery.html" class="experience reveal reveal--left">
+        <img class="experience__image" src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=900&h=600&fit=crop&q=80" alt="Events">
+        <div class="experience__overlay"></div>
+        <div class="experience__content">
+          <span class="experience__label">Events</span>
+          <h3 class="experience__title">Grand Celebrations</h3>
+          <p class="experience__text">
+            From intimate gatherings to lavish galas, our event spaces
+            create unforgettable moments.
+          </p>
+          <span class="experience__arrow">Explore →</span>
+        </div>
+      </a>
+      <a href="contact.html" class="experience reveal reveal--right">
+        <img class="experience__image" src="https://images.unsplash.com/photo-1540541338287-41700207dee6?w=900&h=600&fit=crop&q=80" alt="Pool">
+        <div class="experience__overlay"></div>
+        <div class="experience__content">
+          <span class="experience__label">Leisure</span>
+          <h3 class="experience__title">Infinity Pool &amp; Gardens</h3>
+          <p class="experience__text">
+            Overlooking the city, our rooftop infinity pool is a
+            breathtaking urban oasis.
+          </p>
+          <span class="experience__arrow">Explore →</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Amenities -->
+  <section class="section section--dark">
+    <div class="section__header reveal">
+      <span class="section__label">Amenities</span>
+      <h2 class="section__title">Every Detail, Perfected</h2>
+      <div class="section__divider"></div>
+      <p class="section__desc">Uncompromising quality in every facet of your stay.</p>
+    </div>
+    <div class="amenities-grid">
+      <div class="amenity reveal reveal-delay-1">
+        <div class="amenity__icon">
+          <svg viewBox="0 0 24 24"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+        </div>
+        <h4 class="amenity__title">Airport Transfer</h4>
+        <p class="amenity__text">Complimentary luxury vehicle transfers to and from the airport.</p>
+      </div>
+      <div class="amenity reveal reveal-delay-2">
+        <div class="amenity__icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <h4 class="amenity__title">24/7 Concierge</h4>
+        <p class="amenity__text">Our dedicated team ensures every wish is fulfilled, any time of day.</p>
+      </div>
+      <div class="amenity reveal reveal-delay-3">
+        <div class="amenity__icon">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="1"/><circle cx="16" cy="12" r="1"/><circle cx="10" cy="18" r="1"/></svg>
+        </div>
+        <h4 class="amenity__title">Gourmet Kitchen</h4>
+        <p class="amenity__text">Private chef available for in-suite dining experiences.</p>
+      </div>
+      <div class="amenity reveal reveal-delay-4">
+        <div class="amenity__icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        </div>
+        <h4 class="amenity__title">Premium Wi-Fi</h4>
+        <p class="amenity__text">High-speed connectivity throughout the entire property.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="parallax-section" data-parallax>
+    <div class="parallax-section__bg">
+      <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1920&h=1080&fit=crop&q=80" alt="Hotel at Night">
+    </div>
+    <div class="parallax-section__overlay"></div>
+    <div class="stats" style="position:relative;z-index:2;">
+      <div class="reveal reveal-delay-1">
+        <div class="stat__number" data-count="100">0</div>
+        <div class="stat__label">Years of Legacy</div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="stat__number" data-count="247">0</div>
+        <div class="stat__label">Luxury Rooms</div>
+      </div>
+      <div class="reveal reveal-delay-3">
+        <div class="stat__number" data-count="15">0</div>
+        <div class="stat__label">Awards Won</div>
+      </div>
+      <div class="reveal reveal-delay-4">
+        <div class="stat__number" data-count="98">0</div>
+        <div class="stat__label">Guest Satisfaction %</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section">
+    <div class="section__header reveal">
+      <span class="section__label">Testimonials</span>
+      <h2 class="section__title">Words from Our Guests</h2>
+      <div class="section__divider"></div>
+    </div>
+    <div class="testimonials" id="testimonials">
+      <div class="testimonial active">
+        <div class="testimonial__stars">
+          <span class="testimonial__star">★</span>
+          <span class="testimonial__star">★</span>
+          <span class="testimonial__star">★</span>
+          <span class="testimonial__star">★</span>
+          <span class="testimonial__star">★</span>
+        </div>
+        <p class="testimonial__quote">
+          "Grand Luxe redefined what luxury means to me. From the moment I arrived,
+          every detail was flawlessly executed. The suite was a work of art,
+          and the service was unlike anything I've experienced."
+        </p>
+        <p class="testimonial__author">Alexandra Rothschild</p>
+        <p class="testimonial__role">Art Collector, Paris</p>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial__stars">
+          <span class="testimonial__star">★</span>
+          <span class="testimonial__star">★</span>
+          <span class="testimonial__star">★</span>
+          <span class="testimonial__star">★</span>
+          <span class="testimonial__star">★</span>
+        </div>
+        <p class="testimonial__quote">
+          "A masterclass in hospitality. The rooftop dining experience at sunset
+          was cinematic, and the spa treatments transported me to another world.
+          This is where I'll always return."
+        </p>
+        <p class="testimonial__author">James Whitfield</p>
+        <p class="testimonial__role">Film Director, London</p>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial__stars">
+          <span class="testimonial__star">★</span>
+          <span class="testimonial__star">★</span>
+          <span class="testimonial__star">★</span>
+          <span class="testimonial__star">★</span>
+          <span class="testimonial__star">★</span>
+        </div>
+        <p class="testimonial__quote">
+          "I've stayed at the finest hotels across five continents, and Grand Luxe
+          stands in a league of its own. The attention to detail is extraordinary,
+          the staff genuinely cares, and the ambiance is pure magic."
+        </p>
+        <p class="testimonial__author">Sophia Kim</p>
+        <p class="testimonial__role">CEO, Seoul</p>
+      </div>
+    </div>
+    <div class="testimonials__nav">
+      <button class="testimonials__dot active" data-index="0" aria-label="Testimonial 1"></button>
+      <button class="testimonials__dot" data-index="1" aria-label="Testimonial 2"></button>
+      <button class="testimonials__dot" data-index="2" aria-label="Testimonial 3"></button>
+    </div>
+  </section>
+
+  <!-- Newsletter / CTA -->
+  <section class="parallax-section" data-parallax>
+    <div class="parallax-section__bg">
+      <img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=1920&h=1080&fit=crop&q=80" alt="Luxury Hotel Room">
+    </div>
+    <div class="parallax-section__overlay"></div>
+    <div class="parallax-section__content reveal">
+      <h2 class="parallax-section__title">Begin Your Journey</h2>
+      <p class="parallax-section__text">
+        Reserve your escape today and discover why Grand Luxe has been the world's
+        most coveted address for a century.
+      </p>
+      <a href="booking.html" class="btn btn--primary">Reserve Your Stay</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__top">
+      <div>
+        <div class="footer__brand-name">Grand Luxe</div>
+        <p class="footer__brand-text">
+          A century of uncompromising luxury. Where every stay becomes a cherished memory,
+          and every guest becomes family.
+        </p>
+        <div class="footer__social">
+          <a href="#" class="footer__social-link" aria-label="Facebook">f</a>
+          <a href="#" class="footer__social-link" aria-label="Instagram">in</a>
+          <a href="#" class="footer__social-link" aria-label="Twitter">tw</a>
+          <a href="#" class="footer__social-link" aria-label="LinkedIn">li</a>
+        </div>
+      </div>
+      <div>
+        <h5 class="footer__heading">Quick Links</h5>
+        <a href="rooms.html" class="footer__link">Rooms & Suites</a>
+        <a href="dining.html" class="footer__link">Dining</a>
+        <a href="spa.html" class="footer__link">Spa & Wellness</a>
+        <a href="gallery.html" class="footer__link">Gallery</a>
+        <a href="contact.html" class="footer__link">Contact</a>
+      </div>
+      <div>
+        <h5 class="footer__heading">Services</h5>
+        <a href="services.html#concierge" class="footer__link">Concierge</a>
+        <a href="services.html#airport-transfer" class="footer__link">Airport Transfer</a>
+        <a href="services.html#private-events" class="footer__link">Private Events</a>
+        <a href="services.html#gift-cards" class="footer__link">Gift Cards</a>
+        <a href="services.html#loyalty" class="footer__link">Loyalty Program</a>
+      </div>
+      <div>
+        <h5 class="footer__heading">Contact</h5>
+        <a href="#" class="footer__link">1 Grand Boulevard<br>New York, NY 10001</a>
+        <a href="tel:+12125551924" class="footer__link">+1 (212) 555-1924</a>
+        <a href="mailto:reservations@grandluxe.com" class="footer__link">reservations@grandluxe.com</a>
+        <div class="footer__newsletter" style="margin-top:20px;">
+          <h5 class="footer__heading">Newsletter</h5>
+          <form class="footer__newsletter-form" id="newsletterForm" style="display:flex;gap:8px;">
+            <input type="email" placeholder="Your email" required class="contact-form__input" style="padding:10px 14px;font-size:0.8rem;flex:1;">
+            <button type="submit" class="btn btn--primary" style="padding:10px 18px;font-size:0.7rem;white-space:nowrap;">Subscribe</button>
+          </form>
+          <p id="newsletterMsg" style="font-size:0.75rem;margin-top:8px;color:#c9a96e;display:none;"></p>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copyright">&copy; 2024 Grand Luxe Hotel. All rights reserved.</p>
+      <div class="footer__bottom-links">
+        <a href="#" class="footer__bottom-link">Privacy Policy</a>
+        <a href="#" class="footer__bottom-link">Terms of Service</a>
+        <a href="#" class="footer__bottom-link">Accessibility</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

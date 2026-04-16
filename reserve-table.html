@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reserve a Table — Grand Luxe Hotel</title>
+  <meta name="description" content="Reserve a table at Grand Luxe Hotel's world-class restaurants. Fine dining experiences await.">
+  <meta property="og:title" content="Reserve a Table — Grand Luxe Hotel">
+  <meta property="og:description" content="Reserve a table at Grand Luxe Hotel's world-class restaurants. Fine dining experiences await.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&h=630&fit=crop">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to content</a>
+  <nav class="nav nav--scrolled" id="mainNav">
+    <a href="index.html" class="nav__logo">
+      <span class="nav__logo-main">Grand Luxe</span>
+      <span class="nav__logo-sub">Hotel &amp; Resort</span>
+    </a>
+    <div class="nav__links" id="navLinks">
+      <a href="index.html" class="nav__link">Home</a>
+      <a href="rooms.html" class="nav__link">Rooms</a>
+      <a href="dining.html" class="nav__link">Dining</a>
+      <a href="spa.html" class="nav__link">Spa</a>
+      <a href="gallery.html" class="nav__link">Gallery</a>
+      <a href="contact.html" class="nav__link">Contact</a>
+      <a href="booking.html" class="nav__book-btn">Book Now</a>
+    </div>
+    <button class="nav__toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </nav>
+
+  <section class="page-hero" id="main-content" style="height:40vh;min-height:300px;">
+    <div class="page-hero__bg">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920&h=1080&fit=crop&q=80" alt="Restaurant">
+    </div>
+    <div class="page-hero__overlay"></div>
+    <div class="page-hero__content">
+      <p class="page-hero__label">Culinary</p>
+      <h1 class="page-hero__title">Reserve a Table</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="contact-grid">
+      <div>
+        <div class="section__header" style="text-align:left;margin:0 0 40px;">
+          <span class="section__label" style="text-align:left;">Dining Reservation</span>
+          <h2 class="section__title">Book Your Experience</h2>
+          <div class="section__divider" style="margin-left:0;"></div>
+        </div>
+        <form id="diningForm">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;">
+            <div class="contact-form__group">
+              <label class="contact-form__label" for="dName">Full Name</label>
+              <input class="contact-form__input" type="text" id="dName" required>
+            </div>
+            <div class="contact-form__group">
+              <label class="contact-form__label" for="dEmail">Email</label>
+              <input class="contact-form__input" type="email" id="dEmail" required>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;">
+            <div class="contact-form__group">
+              <label class="contact-form__label" for="dPhone">Phone</label>
+              <input class="contact-form__input" type="tel" id="dPhone">
+            </div>
+            <div class="contact-form__group">
+              <label class="contact-form__label" for="dRestaurant">Restaurant</label>
+              <select class="contact-form__input" id="dRestaurant" required>
+                <option value="">Select restaurant</option>
+                <option value="La Lumière">La Lumière — Fine Dining</option>
+                <option value="Terrazza">Terrazza — Rooftop</option>
+                <option value="The Library">The Library — Lounge & Bar</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:30px;">
+            <div class="contact-form__group">
+              <label class="contact-form__label" for="dDate">Date</label>
+              <input class="contact-form__input" type="date" id="dDate" required>
+            </div>
+            <div class="contact-form__group">
+              <label class="contact-form__label" for="dTime">Time</label>
+              <select class="contact-form__input" id="dTime" required>
+                <option value="">Select time</option>
+                <option>12:00 PM</option>
+                <option>12:30 PM</option>
+                <option>1:00 PM</option>
+                <option>1:30 PM</option>
+                <option>6:00 PM</option>
+                <option>6:30 PM</option>
+                <option>7:00 PM</option>
+                <option>7:30 PM</option>
+                <option>8:00 PM</option>
+                <option>8:30 PM</option>
+                <option>9:00 PM</option>
+                <option>9:30 PM</option>
+              </select>
+            </div>
+            <div class="contact-form__group">
+              <label class="contact-form__label" for="dParty">Party Size</label>
+              <select class="contact-form__input" id="dParty" required>
+                <option value="1">1 Guest</option>
+                <option value="2" selected>2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+                <option value="5">5 Guests</option>
+                <option value="6">6 Guests</option>
+                <option value="8">8 Guests</option>
+                <option value="10">10+ Guests</option>
+              </select>
+            </div>
+          </div>
+          <div class="contact-form__group">
+            <label class="contact-form__label" for="dRequests">Special Requests</label>
+            <textarea class="contact-form__textarea" id="dRequests" rows="3" placeholder="Allergies, celebrations, seating preference..."></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary" id="diningSubmitBtn">Reserve Table</button>
+        </form>
+        <div id="diningSuccess" style="display:none;" class="booking-confirmation" style="margin-top:40px;">
+          <div class="booking-confirmation__icon">✓</div>
+          <h3>Reservation Confirmed!</h3>
+          <p class="booking-confirmation__text" id="diningConfirmText"></p>
+          <a href="dining.html" class="btn btn--dark mt-40">Back to Dining</a>
+        </div>
+      </div>
+      <div class="contact-info">
+        <div class="contact-info__item">
+          <p class="contact-info__label">La Lumière</p>
+          <p class="contact-info__value">Michelin-starred fine dining<br>Dinner: 6:30 PM — 10:30 PM<br>Closed Mondays</p>
+        </div>
+        <div class="contact-info__item">
+          <p class="contact-info__label">Terrazza</p>
+          <p class="contact-info__value">Mediterranean rooftop<br>Lunch & Dinner: 12:00 PM — 11:00 PM<br>Open Daily</p>
+        </div>
+        <div class="contact-info__item">
+          <p class="contact-info__label">The Library</p>
+          <p class="contact-info__value">Speakeasy lounge & bar<br>Evening: 5:00 PM — 1:00 AM<br>Wed — Sun</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer__bottom">
+      <p class="footer__copyright">&copy; 2024 Grand Luxe Hotel. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Set min date to today
+    const dDate = document.getElementById('dDate');
+    const today = new Date().toISOString().split('T')[0];
+    dDate.min = today;
+
+    document.getElementById('diningForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('diningSubmitBtn');
+      btn.textContent = 'Reserving...';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch('/api/dining', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: document.getElementById('dName').value,
+            email: document.getElementById('dEmail').value,
+            phone: document.getElementById('dPhone').value,
+            restaurant: document.getElementById('dRestaurant').value,
+            date: document.getElementById('dDate').value,
+            time: document.getElementById('dTime').value,
+            party_size: document.getElementById('dParty').value,
+            special_requests: document.getElementById('dRequests').value
+          })
+        });
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error);
+
+        document.getElementById('diningForm').style.display = 'none';
+        document.getElementById('diningSuccess').style.display = 'block';
+        document.getElementById('diningConfirmText').textContent =
+          `Your table at ${data.reservation.restaurant} on ${data.reservation.date} at ${data.reservation.time} ` +
+          `for ${data.reservation.party_size} guests has been reserved. Confirmation: ${data.reservation.confirmation_code}`;
+      } catch (err) {
+        alert(err.message || 'Failed to create reservation');
+        btn.textContent = 'Reserve Table';
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

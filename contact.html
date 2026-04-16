@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Grand Luxe Hotel</title>
+  <meta name="description" content="Get in touch with Grand Luxe Hotel. Our team is ready to assist with reservations and inquiries.">
+  <meta property="og:title" content="Contact — Grand Luxe Hotel">
+  <meta property="og:description" content="Get in touch with Grand Luxe Hotel. Our team is ready to assist with reservations and inquiries.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200&h=630&fit=crop">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to content</a>
+
+  <!-- Page Loader -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader__content">
+      <div class="loader__logo">Grand Luxe</div>
+      <div class="loader__bar"></div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="mainNav">
+    <a href="index.html" class="nav__logo">
+      <span class="nav__logo-main">Grand Luxe</span>
+      <span class="nav__logo-sub">Hotel &amp; Resort</span>
+    </a>
+    <div class="nav__links" id="navLinks">
+      <a href="index.html" class="nav__link">Home</a>
+      <a href="rooms.html" class="nav__link">Rooms</a>
+      <a href="dining.html" class="nav__link">Dining</a>
+      <a href="spa.html" class="nav__link">Spa</a>
+      <a href="gallery.html" class="nav__link">Gallery</a>
+      <a href="contact.html" class="nav__link nav__link--active">Contact</a>
+      <a href="booking.html" class="nav__book-btn">Book Now</a>
+    </div>
+    <button class="nav__toggle" id="navToggle" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Page Hero -->
+  <section class="page-hero" id="main-content">
+    <div class="page-hero__bg">
+      <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1920&h=1080&fit=crop&q=80" alt="Hotel Lobby">
+    </div>
+    <div class="page-hero__overlay"></div>
+    <div class="page-hero__content">
+      <p class="page-hero__label">Get in Touch</p>
+      <h1 class="page-hero__title">Contact Us</h1>
+      <p class="page-hero__subtitle">We're here to make your experience extraordinary</p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="section">
+    <div class="contact-grid">
+      <div class="reveal reveal--left">
+        <div class="section__header" style="text-align:left;margin:0 0 40px;">
+          <span class="section__label" style="text-align:left;">Send a Message</span>
+          <h2 class="section__title">We'd Love to Hear<br>From You</h2>
+          <div class="section__divider" style="margin-left:0;"></div>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;">
+            <div class="contact-form__group">
+              <label class="contact-form__label" for="firstName">First Name</label>
+              <input class="contact-form__input" type="text" id="firstName" required>
+            </div>
+            <div class="contact-form__group">
+              <label class="contact-form__label" for="lastName">Last Name</label>
+              <input class="contact-form__input" type="text" id="lastName" required>
+            </div>
+          </div>
+          <div class="contact-form__group">
+            <label class="contact-form__label" for="email">Email Address</label>
+            <input class="contact-form__input" type="email" id="email" required>
+          </div>
+          <div class="contact-form__group">
+            <label class="contact-form__label" for="phone">Phone Number</label>
+            <input class="contact-form__input" type="tel" id="phone">
+          </div>
+          <div class="contact-form__group">
+            <label class="contact-form__label" for="subject">Subject</label>
+            <select class="contact-form__input" id="subject">
+              <option value="">Select a subject</option>
+              <option>Room Reservation</option>
+              <option>Dining Reservation</option>
+              <option>Spa Booking</option>
+              <option>Private Event</option>
+              <option>General Inquiry</option>
+              <option>Feedback</option>
+            </select>
+          </div>
+          <div class="contact-form__group">
+            <label class="contact-form__label" for="message">Message</label>
+            <textarea class="contact-form__textarea" id="message" rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary">Send Message</button>
+        </form>
+      </div>
+      <div class="contact-info reveal reveal--right">
+        <div class="contact-info__item">
+          <p class="contact-info__label">Address</p>
+          <p class="contact-info__value">
+            1 Grand Boulevard<br>
+            New York, NY 10001<br>
+            United States
+          </p>
+        </div>
+        <div class="contact-info__item">
+          <p class="contact-info__label">Reservations</p>
+          <p class="contact-info__value">
+            <a href="tel:+12125551924">+1 (212) 555-1924</a><br>
+            <a href="mailto:reservations@grandluxe.com">reservations@grandluxe.com</a>
+          </p>
+        </div>
+        <div class="contact-info__item">
+          <p class="contact-info__label">General Inquiries</p>
+          <p class="contact-info__value">
+            <a href="tel:+12125551900">+1 (212) 555-1900</a><br>
+            <a href="mailto:info@grandluxe.com">info@grandluxe.com</a>
+          </p>
+        </div>
+        <div class="contact-info__item">
+          <p class="contact-info__label">Concierge</p>
+          <p class="contact-info__value">
+            Available 24/7<br>
+            <a href="tel:+12125551950">+1 (212) 555-1950</a><br>
+            <a href="mailto:concierge@grandluxe.com">concierge@grandluxe.com</a>
+          </p>
+        </div>
+        <div class="contact-info__item">
+          <p class="contact-info__label">Follow Us</p>
+          <div class="footer__social" style="margin-top:10px;">
+            <a href="#" class="footer__social-link" aria-label="Facebook" style="border-color:rgba(45,45,45,0.2);color:var(--text);">f</a>
+            <a href="#" class="footer__social-link" aria-label="Instagram" style="border-color:rgba(45,45,45,0.2);color:var(--text);">in</a>
+            <a href="#" class="footer__social-link" aria-label="Twitter" style="border-color:rgba(45,45,45,0.2);color:var(--text);">tw</a>
+            <a href="#" class="footer__social-link" aria-label="LinkedIn" style="border-color:rgba(45,45,45,0.2);color:var(--text);">li</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map -->
+  <div class="map-section">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.9663095343008!2d-74.00425878428698!3d40.74076794379132!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259bf5c1654f3%3A0xc80f9cfce5383d5d!2sGoogle!5e0!3m2!1sen!2sus!4v1234567890"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="Grand Luxe Hotel Location">
+    </iframe>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__top">
+      <div>
+        <div class="footer__brand-name">Grand Luxe</div>
+        <p class="footer__brand-text">A century of uncompromising luxury.</p>
+        <div class="footer__social">
+          <a href="#" class="footer__social-link" aria-label="Facebook">f</a>
+          <a href="#" class="footer__social-link" aria-label="Instagram">in</a>
+          <a href="#" class="footer__social-link" aria-label="Twitter">tw</a>
+          <a href="#" class="footer__social-link" aria-label="LinkedIn">li</a>
+        </div>
+      </div>
+      <div>
+        <h5 class="footer__heading">Quick Links</h5>
+        <a href="rooms.html" class="footer__link">Rooms & Suites</a>
+        <a href="dining.html" class="footer__link">Dining</a>
+        <a href="spa.html" class="footer__link">Spa & Wellness</a>
+        <a href="gallery.html" class="footer__link">Gallery</a>
+        <a href="contact.html" class="footer__link">Contact</a>
+      </div>
+      <div>
+        <h5 class="footer__heading">Services</h5>
+        <a href="services.html#concierge" class="footer__link">Concierge</a>
+        <a href="services.html#airport-transfer" class="footer__link">Airport Transfer</a>
+        <a href="services.html#private-events" class="footer__link">Private Events</a>
+        <a href="services.html#gift-cards" class="footer__link">Gift Cards</a>
+        <a href="services.html#loyalty" class="footer__link">Loyalty Program</a>
+      </div>
+      <div>
+        <h5 class="footer__heading">Contact</h5>
+        <a href="#" class="footer__link">1 Grand Boulevard<br>New York, NY 10001</a>
+        <a href="tel:+12125551924" class="footer__link">+1 (212) 555-1924</a>
+        <a href="mailto:reservations@grandluxe.com" class="footer__link">reservations@grandluxe.com</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copyright">&copy; 2024 Grand Luxe Hotel. All rights reserved.</p>
+      <div class="footer__bottom-links">
+        <a href="#" class="footer__bottom-link">Privacy Policy</a>
+        <a href="#" class="footer__bottom-link">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

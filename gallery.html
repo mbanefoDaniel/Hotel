@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery — Grand Luxe Hotel</title>
+  <meta name="description" content="Explore the beauty of Grand Luxe Hotel through our curated photo gallery.">
+  <meta property="og:title" content="Gallery — Grand Luxe Hotel">
+  <meta property="og:description" content="Explore the beauty of Grand Luxe Hotel through our curated photo gallery.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200&h=630&fit=crop">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to content</a>
+
+  <!-- Page Loader -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader__content">
+      <div class="loader__logo">Grand Luxe</div>
+      <div class="loader__bar"></div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="mainNav">
+    <a href="index.html" class="nav__logo">
+      <span class="nav__logo-main">Grand Luxe</span>
+      <span class="nav__logo-sub">Hotel &amp; Resort</span>
+    </a>
+    <div class="nav__links" id="navLinks">
+      <a href="index.html" class="nav__link">Home</a>
+      <a href="rooms.html" class="nav__link">Rooms</a>
+      <a href="dining.html" class="nav__link">Dining</a>
+      <a href="spa.html" class="nav__link">Spa</a>
+      <a href="gallery.html" class="nav__link nav__link--active">Gallery</a>
+      <a href="contact.html" class="nav__link">Contact</a>
+      <a href="booking.html" class="nav__book-btn">Book Now</a>
+    </div>
+    <button class="nav__toggle" id="navToggle" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Page Hero -->
+  <section class="page-hero" id="main-content">
+    <div class="page-hero__bg">
+      <img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=1920&h=1080&fit=crop&q=80" alt="Hotel Interior">
+    </div>
+    <div class="page-hero__overlay"></div>
+    <div class="page-hero__content">
+      <p class="page-hero__label">Visual Journey</p>
+      <h1 class="page-hero__title">Gallery</h1>
+      <p class="page-hero__subtitle">Glimpses of the Grand Luxe experience</p>
+    </div>
+  </section>
+
+  <!-- Gallery Filter -->
+  <section class="section">
+    <div class="rooms-filter reveal" style="margin-bottom:40px;">
+      <button class="rooms-filter__btn active" data-gallery-filter="all">All</button>
+      <button class="rooms-filter__btn" data-gallery-filter="rooms">Rooms</button>
+      <button class="rooms-filter__btn" data-gallery-filter="dining">Dining</button>
+      <button class="rooms-filter__btn" data-gallery-filter="spa">Spa</button>
+      <button class="rooms-filter__btn" data-gallery-filter="exterior">Exterior</button>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="gallery-grid" id="galleryGrid">
+      <div class="gallery-item gallery-item--wide reveal" data-gallery-cat="exterior">
+        <img class="gallery-item__image" src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=900&h=500&fit=crop&q=80" alt="Hotel Exterior" loading="lazy">
+        <div class="gallery-item__overlay">
+          <span class="gallery-item__icon">+</span>
+        </div>
+      </div>
+      <div class="gallery-item reveal" data-gallery-cat="rooms">
+        <img class="gallery-item__image" src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=500&h=500&fit=crop&q=80" alt="Deluxe Room" loading="lazy">
+        <div class="gallery-item__overlay">
+          <span class="gallery-item__icon">+</span>
+        </div>
+      </div>
+      <div class="gallery-item reveal" data-gallery-cat="dining">
+        <img class="gallery-item__image" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=500&h=500&fit=crop&q=80" alt="Fine Dining" loading="lazy">
+        <div class="gallery-item__overlay">
+          <span class="gallery-item__icon">+</span>
+        </div>
+      </div>
+      <div class="gallery-item gallery-item--tall reveal" data-gallery-cat="exterior">
+        <img class="gallery-item__image" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=500&h=900&fit=crop&q=80" alt="Hotel Entrance" loading="lazy">
+        <div class="gallery-item__overlay">
+          <span class="gallery-item__icon">+</span>
+        </div>
+      </div>
+      <div class="gallery-item reveal" data-gallery-cat="spa">
+        <img class="gallery-item__image" src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=500&h=500&fit=crop&q=80" alt="Spa Treatment" loading="lazy">
+        <div class="gallery-item__overlay">
+          <span class="gallery-item__icon">+</span>
+        </div>
+      </div>
+      <div class="gallery-item reveal" data-gallery-cat="rooms">
+        <img class="gallery-item__image" src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=500&h=500&fit=crop&q=80" alt="Suite" loading="lazy">
+        <div class="gallery-item__overlay">
+          <span class="gallery-item__icon">+</span>
+        </div>
+      </div>
+      <div class="gallery-item gallery-item--wide reveal" data-gallery-cat="dining">
+        <img class="gallery-item__image" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900&h=500&fit=crop&q=80" alt="Restaurant" loading="lazy">
+        <div class="gallery-item__overlay">
+          <span class="gallery-item__icon">+</span>
+        </div>
+      </div>
+      <div class="gallery-item reveal" data-gallery-cat="exterior">
+        <img class="gallery-item__image" src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=500&h=500&fit=crop&q=80" alt="Pool" loading="lazy">
+        <div class="gallery-item__overlay">
+          <span class="gallery-item__icon">+</span>
+        </div>
+      </div>
+      <div class="gallery-item reveal" data-gallery-cat="rooms">
+        <img class="gallery-item__image" src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=500&h=500&fit=crop&q=80" alt="Royal Suite" loading="lazy">
+        <div class="gallery-item__overlay">
+          <span class="gallery-item__icon">+</span>
+        </div>
+      </div>
+      <div class="gallery-item gallery-item--tall reveal" data-gallery-cat="spa">
+        <img class="gallery-item__image" src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=500&h=900&fit=crop&q=80" alt="Spa" loading="lazy">
+        <div class="gallery-item__overlay">
+          <span class="gallery-item__icon">+</span>
+        </div>
+      </div>
+      <div class="gallery-item reveal" data-gallery-cat="dining">
+        <img class="gallery-item__image" src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=500&h=500&fit=crop&q=80" alt="Rooftop Bar" loading="lazy">
+        <div class="gallery-item__overlay">
+          <span class="gallery-item__icon">+</span>
+        </div>
+      </div>
+      <div class="gallery-item reveal" data-gallery-cat="exterior">
+        <img class="gallery-item__image" src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=500&h=500&fit=crop&q=80" alt="Night View" loading="lazy">
+        <div class="gallery-item__overlay">
+          <span class="gallery-item__icon">+</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox__close" id="lightboxClose" aria-label="Close">×</button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Previous">‹</button>
+    <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Next">›</button>
+    <img class="lightbox__image" id="lightboxImage" src="" alt="Gallery Image">
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__top">
+      <div>
+        <div class="footer__brand-name">Grand Luxe</div>
+        <p class="footer__brand-text">A century of uncompromising luxury.</p>
+        <div class="footer__social">
+          <a href="#" class="footer__social-link" aria-label="Facebook">f</a>
+          <a href="#" class="footer__social-link" aria-label="Instagram">in</a>
+          <a href="#" class="footer__social-link" aria-label="Twitter">tw</a>
+          <a href="#" class="footer__social-link" aria-label="LinkedIn">li</a>
+        </div>
+      </div>
+      <div>
+        <h5 class="footer__heading">Quick Links</h5>
+        <a href="rooms.html" class="footer__link">Rooms & Suites</a>
+        <a href="dining.html" class="footer__link">Dining</a>
+        <a href="spa.html" class="footer__link">Spa & Wellness</a>
+        <a href="gallery.html" class="footer__link">Gallery</a>
+        <a href="contact.html" class="footer__link">Contact</a>
+      </div>
+      <div>
+        <h5 class="footer__heading">Services</h5>
+        <a href="services.html#concierge" class="footer__link">Concierge</a>
+        <a href="services.html#airport-transfer" class="footer__link">Airport Transfer</a>
+        <a href="services.html#private-events" class="footer__link">Private Events</a>
+        <a href="services.html#gift-cards" class="footer__link">Gift Cards</a>
+        <a href="services.html#loyalty" class="footer__link">Loyalty Program</a>
+      </div>
+      <div>
+        <h5 class="footer__heading">Contact</h5>
+        <a href="#" class="footer__link">1 Grand Boulevard<br>New York, NY 10001</a>
+        <a href="tel:+12125551924" class="footer__link">+1 (212) 555-1924</a>
+        <a href="mailto:reservations@grandluxe.com" class="footer__link">reservations@grandluxe.com</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copyright">&copy; 2024 Grand Luxe Hotel. All rights reserved.</p>
+      <div class="footer__bottom-links">
+        <a href="#" class="footer__bottom-link">Privacy Policy</a>
+        <a href="#" class="footer__bottom-link">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

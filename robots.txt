@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://grandluxehotel.vercel.app/sitemap.xml
+
+Disallow: /api/
+Disallow: /admin.html
+Disallow: /login.html

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Grand Luxe Hotel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Raleway:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-body">
+
+  <!-- Mobile Sidebar Overlay -->
+  <div class="admin-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Admin Sidebar -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="admin-sidebar__header">
+      <button class="admin-sidebar__close" id="sidebarClose" aria-label="Close sidebar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <a href="index.html" class="admin-sidebar__logo">
+        <div class="admin-sidebar__logo-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/><path d="M10 9h4"/><path d="M10 13h4"/></svg>
+        </div>
+        <div class="admin-sidebar__logo-text">
+          <span class="admin-sidebar__logo-name">Grand Luxe</span>
+          <span class="admin-sidebar__logo-label">Admin Panel</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="admin-sidebar__section-label">Main</div>
+    <nav class="admin-sidebar__nav">
+      <a href="#" class="admin-sidebar__link active" data-section="dashboard">
+        <span class="admin-sidebar__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        </span>
+        <span class="admin-sidebar__text">Dashboard</span>
+      </a>
+      <a href="#" class="admin-sidebar__link" data-section="bookings">
+        <span class="admin-sidebar__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </span>
+        <span class="admin-sidebar__text">Bookings</span>
+      </a>
+      <a href="#" class="admin-sidebar__link" data-section="rooms">
+        <span class="admin-sidebar__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M2 20h20"/><path d="M6 14h.01"/></svg>
+        </span>
+        <span class="admin-sidebar__text">Rooms</span>
+      </a>
+    </nav>
+
+    <div class="admin-sidebar__section-label">Management</div>
+    <nav class="admin-sidebar__nav">
+      <a href="#" class="admin-sidebar__link" data-section="dining">
+        <span class="admin-sidebar__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+        </span>
+        <span class="admin-sidebar__text">Dining</span>
+      </a>
+      <a href="#" class="admin-sidebar__link" data-section="messages">
+        <span class="admin-sidebar__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </span>
+        <span class="admin-sidebar__text">Messages</span>
+        <span class="admin-sidebar__badge" id="unreadBadge" style="display:none;">0</span>
+      </a>
+      <a href="#" class="admin-sidebar__link" data-section="newsletter">
+        <span class="admin-sidebar__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6z"/></svg>
+        </span>
+        <span class="admin-sidebar__text">Newsletter</span>
+      </a>
+    </nav>
+
+    <div class="admin-sidebar__footer">
+      <a href="index.html" class="admin-sidebar__link">
+        <span class="admin-sidebar__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </span>
+        <span class="admin-sidebar__text">View Site</span>
+      </a>
+      <a href="#" class="admin-sidebar__link admin-sidebar__link--danger" id="logoutBtn">
+        <span class="admin-sidebar__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </span>
+        <span class="admin-sidebar__text">Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Admin Main Content -->
+  <main class="admin-main">
+    <!-- Top Bar -->
+    <header class="admin-topbar">
+      <div class="admin-topbar__left">
+        <button class="admin-topbar__toggle" id="sidebarToggle" aria-label="Open sidebar menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="admin-topbar__breadcrumb">
+          <span class="admin-topbar__breadcrumb-root">Admin</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          <span class="admin-topbar__breadcrumb-page" id="pageTitle">Dashboard</span>
+        </div>
+      </div>
+      <div class="admin-topbar__right">
+        <div class="admin-topbar__search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Search..." class="admin-topbar__search-input" id="adminSearch">
+        </div>
+        <div class="admin-topbar__avatar">
+          <div class="admin-topbar__avatar-circle">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <span class="admin-topbar__avatar-name" id="adminName">Admin</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dashboard Section -->
+    <div class="admin-section active" id="section-dashboard">
+      <div class="admin-welcome">
+        <div class="admin-welcome__text">
+          <h1 class="admin-welcome__title">Welcome back</h1>
+          <p class="admin-welcome__subtitle">Here's what's happening at Grand Luxe today.</p>
+        </div>
+        <div class="admin-welcome__date" id="currentDate"></div>
+      </div>
+
+      <div class="admin-stats">
+        <div class="admin-stat-card admin-stat-card--blue">
+          <div class="admin-stat-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <div class="admin-stat-card__info">
+            <div class="admin-stat-card__number" id="statBookings">0</div>
+            <div class="admin-stat-card__label">Total Bookings</div>
+          </div>
+        </div>
+        <div class="admin-stat-card admin-stat-card--gold">
+          <div class="admin-stat-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <div class="admin-stat-card__info">
+            <div class="admin-stat-card__number" id="statRevenue">$0</div>
+            <div class="admin-stat-card__label">Total Revenue</div>
+          </div>
+        </div>
+        <div class="admin-stat-card admin-stat-card--amber">
+          <div class="admin-stat-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="admin-stat-card__info">
+            <div class="admin-stat-card__number" id="statPending">0</div>
+            <div class="admin-stat-card__label">Pending Bookings</div>
+          </div>
+        </div>
+        <div class="admin-stat-card admin-stat-card--rose">
+          <div class="admin-stat-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div class="admin-stat-card__info">
+            <div class="admin-stat-card__number" id="statMessages">0</div>
+            <div class="admin-stat-card__label">Unread Messages</div>
+          </div>
+        </div>
+        <div class="admin-stat-card admin-stat-card--emerald">
+          <div class="admin-stat-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+          </div>
+          <div class="admin-stat-card__info">
+            <div class="admin-stat-card__number" id="statDining">0</div>
+            <div class="admin-stat-card__label">Dining Reservations</div>
+          </div>
+        </div>
+        <div class="admin-stat-card admin-stat-card--violet">
+          <div class="admin-stat-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="admin-stat-card__info">
+            <div class="admin-stat-card__number" id="statSubscribers">0</div>
+            <div class="admin-stat-card__label">Subscribers</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-grid-2">
+        <!-- Recent Bookings -->
+        <div class="admin-card">
+          <div class="admin-card__header">
+            <div class="admin-card__header-left">
+              <div class="admin-card__header-icon admin-card__header-icon--blue">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </div>
+              <h3>Recent Bookings</h3>
+            </div>
+            <a href="#" class="admin-card__link" data-goto="bookings">View All
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Guest</th>
+                  <th>Room</th>
+                  <th>Check In</th>
+                  <th>Status</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody id="recentBookingsTable">
+                <tr><td colspan="6" class="admin-table__empty">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Recent Messages -->
+        <div class="admin-card">
+          <div class="admin-card__header">
+            <div class="admin-card__header-left">
+              <div class="admin-card__header-icon admin-card__header-icon--rose">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <h3>Recent Messages</h3>
+            </div>
+            <a href="#" class="admin-card__link" data-goto="messages">View All
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>From</th>
+                  <th>Subject</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="recentMessagesTable">
+                <tr><td colspan="4" class="admin-table__empty">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bookings Section -->
+    <div class="admin-section" id="section-bookings">
+      <div class="admin-card">
+        <div class="admin-card__header">
+          <div class="admin-card__header-left">
+            <div class="admin-card__header-icon admin-card__header-icon--blue">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <h3>All Bookings</h3>
+          </div>
+          <div class="admin-card__actions">
+            <select class="admin-select" id="bookingStatusFilter">
+              <option value="all">All Statuses</option>
+              <option value="pending">Pending</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="checked_in">Checked In</option>
+              <option value="checked_out">Checked Out</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Guest</th>
+                <th>Email</th>
+                <th>Room</th>
+                <th>Check In</th>
+                <th>Check Out</th>
+                <th>Nights</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="allBookingsTable">
+              <tr><td colspan="10" class="admin-table__empty">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rooms Section -->
+    <div class="admin-section" id="section-rooms">
+      <div class="admin-card">
+        <div class="admin-card__header">
+          <div class="admin-card__header-left">
+            <div class="admin-card__header-icon admin-card__header-icon--emerald">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M2 20h20"/></svg>
+            </div>
+            <h3>Room Management</h3>
+          </div>
+          <button class="btn btn--primary btn--sm" id="addRoomBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Room
+          </button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Size</th>
+                <th>View</th>
+                <th>Available</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="roomsTable">
+              <tr><td colspan="8" class="admin-table__empty">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dining Section -->
+    <div class="admin-section" id="section-dining">
+      <div class="admin-card">
+        <div class="admin-card__header">
+          <div class="admin-card__header-left">
+            <div class="admin-card__header-icon admin-card__header-icon--amber">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+            </div>
+            <h3>Dining Reservations</h3>
+          </div>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Name</th>
+                <th>Restaurant</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Party</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="diningTable">
+              <tr><td colspan="8" class="admin-table__empty">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Messages Section -->
+    <div class="admin-section" id="section-messages">
+      <div class="admin-card">
+        <div class="admin-card__header">
+          <div class="admin-card__header-left">
+            <div class="admin-card__header-icon admin-card__header-icon--rose">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <h3>Messages Inbox</h3>
+          </div>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>From</th>
+                <th>Email</th>
+                <th>Subject</th>
+                <th>Message</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="messagesTable">
+              <tr><td colspan="7" class="admin-table__empty">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Newsletter Section -->
+    <div class="admin-section" id="section-newsletter">
+      <div class="admin-card">
+        <div class="admin-card__header">
+          <div class="admin-card__header-left">
+            <div class="admin-card__header-icon admin-card__header-icon--violet">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>Newsletter Subscribers</h3>
+          </div>
+          <span class="admin-card__count" id="subscriberCount">0 subscribers</span>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Email</th>
+                <th>Subscribed</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="newsletterTable">
+              <tr><td colspan="3" class="admin-table__empty">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal -->
+  <div class="admin-modal" id="adminModal">
+    <div class="admin-modal__backdrop" id="modalBackdrop"></div>
+    <div class="admin-modal__content" id="modalContent">
+      <!-- Dynamic content -->
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

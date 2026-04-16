@@ -1,0 +1,16 @@
+{
+  "name": "grand-luxe-hotel",
+  "version": "1.0.0",
+  "description": "Grand Luxe Hotel — Full-stack luxury hotel website",
+  "private": true,
+  "scripts": {
+    "start": "node -e \"console.log('Static site')\"",
+    "build": "echo 'Static site — no build needed'",
+    "seed": "node scripts/seed.js"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^0.9.0",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2"
+  }
+}
