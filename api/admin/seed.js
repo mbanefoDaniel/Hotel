@@ -104,6 +104,24 @@ module.exports = async function handler(req, res) {
       )
     `;
 
+    await sql`
+      CREATE TABLE IF NOT EXISTS gift_cards (
+        id SERIAL PRIMARY KEY,
+        code TEXT UNIQUE NOT NULL,
+        tier TEXT NOT NULL,
+        amount INTEGER NOT NULL,
+        recipient_name TEXT NOT NULL,
+        recipient_email TEXT NOT NULL,
+        message TEXT DEFAULT '',
+        delivery_date DATE,
+        sender_name TEXT NOT NULL,
+        sender_email TEXT NOT NULL,
+        sender_phone TEXT DEFAULT '',
+        status TEXT DEFAULT 'active',
+        created_at TIMESTAMPTZ DEFAULT NOW()
+      )
+    `;
+
     // Seed admin
     const existing = await sql`SELECT id FROM admins WHERE email = ${(process.env.ADMIN_EMAIL || 'admin@grandluxe.com').toLowerCase()} LIMIT 1`;
     if (existing.length === 0) {
@@ -138,6 +156,8 @@ module.exports = async function handler(req, res) {
     await sql`CREATE INDEX IF NOT EXISTS idx_bookings_status ON bookings(status)`;
     await sql`CREATE INDEX IF NOT EXISTS idx_bookings_dates ON bookings(check_in, check_out)`;
     await sql`CREATE INDEX IF NOT EXISTS idx_bookings_email ON bookings(guest_email)`;
+    await sql`CREATE INDEX IF NOT EXISTS idx_gift_cards_status ON gift_cards(status)`;
+    await sql`CREATE INDEX IF NOT EXISTS idx_gift_cards_email ON gift_cards(sender_email)`;
 
     res.status(200).json({ message: 'Database seeded successfully' });
   } catch (error) {

@@ -19,6 +19,7 @@ module.exports = async function handler(req, res) {
       subscriberCount,
       diningCount,
       roomCount,
+      giftCardStats,
       recentBookings,
       recentMessages
     ] = await Promise.all([
@@ -35,6 +36,11 @@ module.exports = async function handler(req, res) {
       sql`SELECT COUNT(*) as count FROM newsletter WHERE active = true`,
       sql`SELECT COUNT(*) as count FROM dining_reservations`,
       sql`SELECT COUNT(*) as count FROM rooms`,
+      sql`SELECT
+        COUNT(*) as total,
+        COALESCE(SUM(amount), 0) as revenue,
+        COUNT(*) FILTER (WHERE status = 'active') as active
+        FROM gift_cards`,
       sql`SELECT * FROM bookings ORDER BY created_at DESC LIMIT 5`,
       sql`SELECT * FROM messages ORDER BY created_at DESC LIMIT 5`
     ]);
@@ -53,7 +59,12 @@ module.exports = async function handler(req, res) {
         },
         subscribers: parseInt(subscriberCount[0].count),
         dining: parseInt(diningCount[0].count),
-        rooms: parseInt(roomCount[0].count)
+        rooms: parseInt(roomCount[0].count),
+        giftCards: {
+          total: parseInt(giftCardStats[0].total),
+          revenue: parseInt(giftCardStats[0].revenue) || 0,
+          active: parseInt(giftCardStats[0].active)
+        }
       },
       recentBookings,
       recentMessages

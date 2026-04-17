@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Purchase Gift Card — Grand Luxe Hotel</title>
+  <meta name="description" content="Purchase a luxury gift card from Grand Luxe Hotel. Choose from Classic, Premium, or Platinum tiers for an unforgettable experience.">
+  <meta property="og:title" content="Purchase Gift Card — Grand Luxe Hotel">
+  <meta property="og:description" content="Purchase a luxury gift card from Grand Luxe Hotel. Choose from Classic, Premium, or Platinum tiers.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200&h=630&fit=crop">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to content</a>
+
+  <!-- Page Loader -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader__content">
+      <div class="loader__logo">Grand Luxe</div>
+      <div class="loader__bar"></div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="mainNav">
+    <a href="index.html" class="nav__logo">
+      <span class="nav__logo-main">Grand Luxe</span>
+      <span class="nav__logo-sub">Hotel &amp; Resort</span>
+    </a>
+    <div class="nav__links" id="navLinks">
+      <a href="index.html" class="nav__link">Home</a>
+      <a href="rooms.html" class="nav__link">Rooms</a>
+      <a href="dining.html" class="nav__link">Dining</a>
+      <a href="spa.html" class="nav__link">Spa</a>
+      <a href="gallery.html" class="nav__link">Gallery</a>
+      <a href="contact.html" class="nav__link">Contact</a>
+      <a href="booking.html" class="nav__book-btn">Book Now</a>
+    </div>
+    <button class="nav__toggle" id="navToggle" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Page Hero -->
+  <section class="page-hero" id="main-content">
+    <div class="page-hero__bg">
+      <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1920&h=1080&fit=crop&q=80" alt="Grand Luxe Hotel">
+    </div>
+    <div class="page-hero__overlay"></div>
+    <div class="page-hero__content">
+      <p class="page-hero__label">Gift Cards</p>
+      <h1 class="page-hero__title">The Gift of Luxury</h1>
+      <p class="page-hero__subtitle">Give someone an unforgettable Grand Luxe experience</p>
+    </div>
+  </section>
+
+  <!-- Gift Card Selection -->
+  <section class="section">
+    <div class="section__header reveal">
+      <span class="section__label">Choose Your Card</span>
+      <h2 class="section__title">Select a Gift Card</h2>
+      <div class="section__divider"></div>
+      <p class="section__desc">Each gift card can be redeemed for stays, dining, spa treatments, and all premium services.</p>
+    </div>
+
+    <div class="gc-tiers">
+      <div class="gc-tier reveal reveal-delay-1" data-tier="classic" data-amount="250">
+        <div class="gc-tier__badge">Classic</div>
+        <div class="gc-tier__icon">✦</div>
+        <h3 class="gc-tier__title">Classic</h3>
+        <p class="gc-tier__price">$250</p>
+        <p class="gc-tier__desc">Perfect for a spa day or an exquisite dinner at one of our restaurants. Valid for all hotel services.</p>
+        <ul class="gc-tier__perks">
+          <li>Spa & dining</li>
+          <li>Valid 12 months</li>
+          <li>Digital delivery</li>
+        </ul>
+        <button class="btn btn--dark gc-tier__btn" type="button">Select</button>
+      </div>
+
+      <div class="gc-tier gc-tier--featured reveal reveal-delay-2" data-tier="premium" data-amount="500">
+        <div class="gc-tier__popular">Most Popular</div>
+        <div class="gc-tier__badge">Premium</div>
+        <div class="gc-tier__icon">◈</div>
+        <h3 class="gc-tier__title">Premium</h3>
+        <p class="gc-tier__price">$500</p>
+        <p class="gc-tier__desc">A weekend getaway or a full spa journey. Includes priority booking and a handwritten greeting card.</p>
+        <ul class="gc-tier__perks">
+          <li>All Classic benefits</li>
+          <li>Priority booking</li>
+          <li>Handwritten card</li>
+          <li>Gift box packaging</li>
+        </ul>
+        <button class="btn btn--primary gc-tier__btn" type="button">Select</button>
+      </div>
+
+      <div class="gc-tier reveal reveal-delay-3" data-tier="platinum" data-amount="1000">
+        <div class="gc-tier__badge">Platinum</div>
+        <div class="gc-tier__icon">❋</div>
+        <h3 class="gc-tier__title">Platinum</h3>
+        <p class="gc-tier__price">$1,000</p>
+        <p class="gc-tier__desc">The ultimate gift. Covers a multi-night stay with dining and spa. Presented in a luxury gift box.</p>
+        <ul class="gc-tier__perks">
+          <li>All Premium benefits</li>
+          <li>Multi-night stay</li>
+          <li>Luxury gift box</li>
+          <li>Complimentary upgrade</li>
+        </ul>
+        <button class="btn btn--dark gc-tier__btn" type="button">Select</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Custom Amount -->
+  <section class="section section--dark">
+    <div class="section__header reveal">
+      <span class="section__label">Or</span>
+      <h2 class="section__title">Choose Your Own Amount</h2>
+      <div class="section__divider"></div>
+    </div>
+    <div class="gc-custom reveal">
+      <label class="contact-form__label" for="gcCustomAmount">Enter Amount ($50 – $5,000)</label>
+      <div class="gc-custom__input-wrap">
+        <span class="gc-custom__currency">$</span>
+        <input class="contact-form__input gc-custom__input" type="number" id="gcCustomAmount" min="50" max="5000" step="50" placeholder="500">
+      </div>
+      <button class="btn btn--primary gc-custom__btn" id="gcCustomBtn" type="button">Select Custom Amount</button>
+    </div>
+  </section>
+
+  <!-- Purchase Form -->
+  <section class="section" id="gcFormSection" style="display:none;">
+    <div class="section__header reveal">
+      <span class="section__label">Complete Your Purchase</span>
+      <h2 class="section__title">Gift Card Details</h2>
+      <div class="section__divider"></div>
+    </div>
+
+    <div class="gc-form-wrap reveal">
+      <!-- Order Summary -->
+      <div class="gc-summary">
+        <div class="gc-summary__card">
+          <div class="gc-summary__tier" id="gcSummaryTier">Premium</div>
+          <div class="gc-summary__amount" id="gcSummaryAmount">$500</div>
+          <p class="gc-summary__label">Grand Luxe Gift Card</p>
+          <div class="gc-summary__divider"></div>
+          <div class="gc-summary__row">
+            <span>Gift Card</span>
+            <span id="gcSubtotal">$500</span>
+          </div>
+          <div class="gc-summary__row gc-summary__row--total">
+            <span>Total</span>
+            <span id="gcTotal">$500</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <form class="gc-form" id="gcForm">
+        <h3 class="gc-form__heading">Recipient Information</h3>
+        <div class="gc-form__row">
+          <div class="contact-form__group">
+            <label class="contact-form__label" for="gcRecipientName">Recipient Name *</label>
+            <input class="contact-form__input" type="text" id="gcRecipientName" required placeholder="Jane Smith">
+          </div>
+          <div class="contact-form__group">
+            <label class="contact-form__label" for="gcRecipientEmail">Recipient Email *</label>
+            <input class="contact-form__input" type="email" id="gcRecipientEmail" required placeholder="jane@example.com">
+          </div>
+        </div>
+        <div class="contact-form__group">
+          <label class="contact-form__label" for="gcMessage">Personal Message (optional)</label>
+          <textarea class="contact-form__textarea" id="gcMessage" rows="3" placeholder="Wishing you a wonderful stay at Grand Luxe..."></textarea>
+        </div>
+        <div class="contact-form__group">
+          <label class="contact-form__label" for="gcDeliveryDate">Delivery Date</label>
+          <input class="contact-form__input" type="date" id="gcDeliveryDate">
+        </div>
+
+        <h3 class="gc-form__heading" style="margin-top:50px;">Your Information</h3>
+        <div class="gc-form__row">
+          <div class="contact-form__group">
+            <label class="contact-form__label" for="gcSenderName">Your Name *</label>
+            <input class="contact-form__input" type="text" id="gcSenderName" required placeholder="John Smith">
+          </div>
+          <div class="contact-form__group">
+            <label class="contact-form__label" for="gcSenderEmail">Your Email *</label>
+            <input class="contact-form__input" type="email" id="gcSenderEmail" required placeholder="john@example.com">
+          </div>
+        </div>
+        <div class="contact-form__group">
+          <label class="contact-form__label" for="gcSenderPhone">Phone Number</label>
+          <input class="contact-form__input" type="tel" id="gcSenderPhone" placeholder="+1 (555) 000-0000">
+        </div>
+
+        <div class="gc-form__footer">
+          <button type="button" class="btn btn--outline-dark" id="gcBackBtn">← Change Selection</button>
+          <button type="submit" class="btn btn--primary" id="gcSubmitBtn">Purchase Gift Card</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Confirmation -->
+  <section class="section" id="gcConfirmation" style="display:none;">
+    <div class="gc-confirmation">
+      <div class="gc-confirmation__icon">✓</div>
+      <h2 class="gc-confirmation__title">Gift Card Purchased!</h2>
+      <p class="gc-confirmation__subtitle">A confirmation has been sent to your email</p>
+      <div class="gc-confirmation__code" id="gcConfCode">—</div>
+      <div class="gc-confirmation__details">
+        <div class="gc-confirmation__detail">
+          <span class="gc-confirmation__detail-label">Card Tier</span>
+          <span class="gc-confirmation__detail-value" id="gcConfTier">—</span>
+        </div>
+        <div class="gc-confirmation__detail">
+          <span class="gc-confirmation__detail-label">Amount</span>
+          <span class="gc-confirmation__detail-value" id="gcConfAmount">—</span>
+        </div>
+        <div class="gc-confirmation__detail">
+          <span class="gc-confirmation__detail-label">Recipient</span>
+          <span class="gc-confirmation__detail-value" id="gcConfRecipient">—</span>
+        </div>
+        <div class="gc-confirmation__detail">
+          <span class="gc-confirmation__detail-label">Delivery</span>
+          <span class="gc-confirmation__detail-value" id="gcConfDelivery">—</span>
+        </div>
+      </div>
+      <a href="index.html" class="btn btn--primary" style="margin-top:40px;">Back to Home</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__top">
+      <div>
+        <div class="footer__brand-name">Grand Luxe</div>
+        <p class="footer__brand-text">A century of uncompromising luxury.</p>
+        <div class="footer__social">
+          <a href="#" class="footer__social-link" aria-label="Facebook">f</a>
+          <a href="#" class="footer__social-link" aria-label="Instagram">in</a>
+          <a href="#" class="footer__social-link" aria-label="Twitter">tw</a>
+          <a href="#" class="footer__social-link" aria-label="LinkedIn">li</a>
+        </div>
+      </div>
+      <div>
+        <h5 class="footer__heading">Quick Links</h5>
+        <a href="rooms.html" class="footer__link">Rooms & Suites</a>
+        <a href="dining.html" class="footer__link">Dining</a>
+        <a href="spa.html" class="footer__link">Spa & Wellness</a>
+        <a href="gallery.html" class="footer__link">Gallery</a>
+        <a href="contact.html" class="footer__link">Contact</a>
+      </div>
+      <div>
+        <h5 class="footer__heading">Services</h5>
+        <a href="services.html#concierge" class="footer__link">Concierge</a>
+        <a href="services.html#airport-transfer" class="footer__link">Airport Transfer</a>
+        <a href="services.html#private-events" class="footer__link">Private Events</a>
+        <a href="services.html#gift-cards" class="footer__link">Gift Cards</a>
+        <a href="services.html#loyalty" class="footer__link">Loyalty Program</a>
+      </div>
+      <div>
+        <h5 class="footer__heading">Contact</h5>
+        <a href="#" class="footer__link">1 Grand Boulevard<br>New York, NY 10001</a>
+        <a href="tel:+12125551924" class="footer__link">+1 (212) 555-1924</a>
+        <a href="mailto:reservations@grandluxe.com" class="footer__link">reservations@grandluxe.com</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copyright">&copy; 2024 Grand Luxe Hotel. All rights reserved.</p>
+      <div class="footer__bottom-links">
+        <a href="#" class="footer__bottom-link">Privacy Policy</a>
+        <a href="#" class="footer__bottom-link">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/gift-card.js"></script>
+</body>
+</html>

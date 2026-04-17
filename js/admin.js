@@ -58,6 +58,7 @@
       case 'bookings': loadBookings(); break;
       case 'rooms': loadRooms(); break;
       case 'dining': loadDining(); break;
+      case 'gift-cards': loadGiftCards(); break;
       case 'messages': loadMessages(); break;
       case 'newsletter': loadNewsletter(); break;
     }
@@ -142,7 +143,7 @@
   }
 
   // Pagination state
-  const paginationState = { bookings: 1, dining: 1, messages: 1, newsletter: 1 };
+  const paginationState = { bookings: 1, dining: 1, messages: 1, newsletter: 1, giftCards: 1 };
 
   function renderPagination(containerId, pagination, loadFn, stateKey) {
     let paginationEl = document.getElementById(containerId + 'Pagination');
@@ -206,6 +207,7 @@
       document.getElementById('statMessages').textContent = data.stats.messages.unread;
       document.getElementById('statDining').textContent = data.stats.dining;
       document.getElementById('statSubscribers').textContent = data.stats.subscribers;
+      document.getElementById('statGiftCards').textContent = data.stats.giftCards ? data.stats.giftCards.total : 0;
 
       // Unread badge
       const badge = document.getElementById('unreadBadge');
@@ -505,6 +507,76 @@
     await apiDelete('/dining?id=' + id);
     loadDining();
   };
+
+  // --- Gift Cards ---
+  async function loadGiftCards(status, page) {
+    try {
+      const filter = status || document.getElementById('giftCardStatusFilter').value;
+      const p = page || paginationState.giftCards;
+      const data = await apiGet('/gift-cards?status=' + filter + '&page=' + p + '&limit=25');
+      if (!data) return;
+
+      const tbody = document.getElementById('giftCardsTable');
+      if (data.giftCards.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" class="admin-table__empty">No gift card transactions yet</td></tr>';
+        renderPagination('giftCardsTable', null, loadGiftCards, 'giftCards');
+        return;
+      }
+
+      tbody.innerHTML = data.giftCards.map(g => `
+        <tr>
+          <td><strong>${g.code}</strong></td>
+          <td>${g.tier}</td>
+          <td><strong>$${(g.amount || 0).toLocaleString()}</strong></td>
+          <td>${g.recipient_name}<br><small style="color:#6b7b8d;">${g.recipient_email}</small></td>
+          <td>${g.sender_name}<br><small style="color:#6b7b8d;">${g.sender_email}</small></td>
+          <td>${g.delivery_date ? formatDate(g.delivery_date) : 'Immediate'}</td>
+          <td>${formatDate(g.created_at)}</td>
+          <td>${gcStatusBadge(g.status)}</td>
+          <td class="admin-table__actions">
+            <select class="admin-select admin-select--sm" onchange="updateGiftCard('${g._id}', this.value)">
+              <option value="">Change...</option>
+              <option value="active">Active</option>
+              <option value="redeemed">Redeemed</option>
+              <option value="expired">Expired</option>
+              <option value="cancelled">Cancel</option>
+            </select>
+            <button class="admin-btn-icon admin-btn-icon--danger" onclick="deleteGiftCard('${g._id}')" title="Delete">×</button>
+          </td>
+        </tr>
+      `).join('');
+      renderPagination('giftCardsTable', data.pagination, loadGiftCards, 'giftCards');
+    } catch (err) {
+      console.error('Load gift cards error:', err);
+    }
+  }
+
+  function gcStatusBadge(status) {
+    const colors = {
+      active: '#10b981',
+      redeemed: '#3b82f6',
+      expired: '#6b7280',
+      cancelled: '#ef4444'
+    };
+    const color = colors[status] || '#6b7280';
+    return `<span style="display:inline-flex;align-items:center;padding:4px 12px;border-radius:6px;font-size:0.68rem;letter-spacing:0.8px;font-weight:600;text-transform:uppercase;background:${color}12;color:${color};">${status}</span>`;
+  }
+
+  window.updateGiftCard = async function (id, status) {
+    if (!status) return;
+    await apiPut('/gift-cards', { id, status });
+    loadGiftCards();
+    loadDashboard();
+  };
+
+  window.deleteGiftCard = async function (id) {
+    if (!confirm('Delete this gift card transaction?')) return;
+    await apiDelete('/gift-cards?id=' + id);
+    loadGiftCards();
+    loadDashboard();
+  };
+
+  document.getElementById('giftCardStatusFilter').addEventListener('change', () => loadGiftCards());
 
   // --- Messages ---
   async function loadMessages(_, page) {

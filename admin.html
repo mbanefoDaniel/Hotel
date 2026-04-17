@@ -55,6 +55,12 @@
 
     <div class="admin-sidebar__section-label">Management</div>
     <nav class="admin-sidebar__nav">
+      <a href="#" class="admin-sidebar__link" data-section="gift-cards">
+        <span class="admin-sidebar__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13"/><path d="M3 12h18"/><path d="M12 8c-2-3-6-3-6 0"/><path d="M12 8c2-3 6-3 6 0"/></svg>
+        </span>
+        <span class="admin-sidebar__text">Gift Cards</span>
+      </a>
       <a href="#" class="admin-sidebar__link" data-section="dining">
         <span class="admin-sidebar__icon">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
@@ -183,6 +189,15 @@
           <div class="admin-stat-card__info">
             <div class="admin-stat-card__number" id="statSubscribers">0</div>
             <div class="admin-stat-card__label">Subscribers</div>
+          </div>
+        </div>
+        <div class="admin-stat-card admin-stat-card--gold">
+          <div class="admin-stat-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13"/><path d="M3 12h18"/><path d="M12 8c-2-3-6-3-6 0"/><path d="M12 8c2-3 6-3 6 0"/></svg>
+          </div>
+          <div class="admin-stat-card__info">
+            <div class="admin-stat-card__number" id="statGiftCards">0</div>
+            <div class="admin-stat-card__label">Gift Cards Sold</div>
           </div>
         </div>
       </div>
@@ -393,6 +408,49 @@
             </thead>
             <tbody id="messagesTable">
               <tr><td colspan="7" class="admin-table__empty">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gift Cards Section -->
+    <div class="admin-section" id="section-gift-cards">
+      <div class="admin-card">
+        <div class="admin-card__header">
+          <div class="admin-card__header-left">
+            <div class="admin-card__header-icon admin-card__header-icon--gold">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13"/><path d="M3 12h18"/><path d="M12 8c-2-3-6-3-6 0"/><path d="M12 8c2-3 6-3 6 0"/></svg>
+            </div>
+            <h3>Gift Card Transactions</h3>
+          </div>
+          <div class="admin-card__actions">
+            <select class="admin-select" id="giftCardStatusFilter">
+              <option value="all">All Statuses</option>
+              <option value="active">Active</option>
+              <option value="redeemed">Redeemed</option>
+              <option value="expired">Expired</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Tier</th>
+                <th>Amount</th>
+                <th>Recipient</th>
+                <th>Sender</th>
+                <th>Delivery</th>
+                <th>Purchased</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="giftCardsTable">
+              <tr><td colspan="9" class="admin-table__empty">Loading...</td></tr>
             </tbody>
           </table>
         </div>
