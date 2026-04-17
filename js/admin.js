@@ -271,11 +271,11 @@
         <tr>
           <td><strong>${b.confirmation_code}</strong></td>
           <td>${b.guest_name}</td>
-          <td>${b.guest_email}</td>
+          <td class="col-hide-mobile">${b.guest_email}</td>
           <td>${b.room_type}</td>
           <td>${formatDate(b.check_in)}</td>
-          <td>${formatDate(b.check_out)}</td>
-          <td>${b.nights}</td>
+          <td class="col-hide-mobile">${formatDate(b.check_out)}</td>
+          <td class="col-hide-mobile">${b.nights}</td>
           <td><strong>$${(b.total_price || 0).toLocaleString()}</strong></td>
           <td>${statusBadge(b.status)}</td>
           <td class="admin-table__actions">
@@ -529,9 +529,9 @@
           <td>${g.tier}</td>
           <td><strong>$${(g.amount || 0).toLocaleString()}</strong></td>
           <td>${g.recipient_name}<br><small style="color:#6b7b8d;">${g.recipient_email}</small></td>
-          <td>${g.sender_name}<br><small style="color:#6b7b8d;">${g.sender_email}</small></td>
-          <td>${g.delivery_date ? formatDate(g.delivery_date) : 'Immediate'}</td>
-          <td>${formatDate(g.created_at)}</td>
+          <td class="col-hide-mobile">${g.sender_name}<br><small style="color:#6b7b8d;">${g.sender_email}</small></td>
+          <td class="col-hide-mobile">${g.delivery_date ? formatDate(g.delivery_date) : 'Immediate'}</td>
+          <td class="col-hide-mobile">${formatDate(g.created_at)}</td>
           <td>${gcStatusBadge(g.status)}</td>
           <td class="admin-table__actions">
             <select class="admin-select admin-select--sm" onchange="updateGiftCard('${g._id}', this.value)">
@@ -595,9 +595,9 @@
       tbody.innerHTML = data.messages.map(m => `
         <tr style="${!m.read ? 'font-weight:600;' : ''}">
           <td>${m.first_name} ${m.last_name}</td>
-          <td>${m.email}</td>
+          <td class="col-hide-mobile">${m.email}</td>
           <td>${m.subject}</td>
-          <td style="max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${m.message}</td>
+          <td class="col-hide-mobile" style="max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${m.message}</td>
           <td>${formatDate(m.created_at)}</td>
           <td>${statusBadge(m.read ? 'read' : 'unread')}</td>
           <td class="admin-table__actions">
