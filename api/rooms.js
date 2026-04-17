@@ -57,6 +57,7 @@ module.exports = async function handler(req, res) {
           view = COALESCE(${view}, view),
           amenities = COALESCE(${amenities || null}, amenities),
           image = COALESCE(${image}, image),
+          available = COALESCE(${typeof available === 'boolean' ? available : null}, available),
           updated_at = NOW()
         WHERE id = ${parseInt(id)}
       `;

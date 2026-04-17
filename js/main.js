@@ -170,26 +170,80 @@
 
   // --- Room Filters (rooms.html) ---
   const filterBtns = document.querySelectorAll('.rooms-filter__btn[data-filter]');
-  const roomCards = document.querySelectorAll('.room-detail[data-category]');
+  const roomsListEl = document.getElementById('roomsList');
 
-  if (filterBtns.length > 0 && roomCards.length > 0) {
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+  // Dynamically load rooms from API
+  if (roomsListEl && filterBtns.length > 0) {
+    async function loadRoomsPage() {
+      try {
+        const res = await fetch('/api/rooms');
+        const data = await res.json();
+        const rooms = (data.rooms || []).filter(r => r.available !== false);
 
-        const filter = btn.getAttribute('data-filter');
-        roomCards.forEach(card => {
-          if (filter === 'all' || card.getAttribute('data-category') === filter) {
-            card.style.display = '';
-            // Re-trigger reveal
-            setTimeout(() => card.classList.add('revealed'), 50);
-          } else {
-            card.style.display = 'none';
-          }
+        if (rooms.length === 0) {
+          roomsListEl.innerHTML = '<p style="text-align:center;color:#999;padding:60px 0;">No rooms available at the moment.</p>';
+          return;
+        }
+
+        roomsListEl.innerHTML = rooms.map(r => {
+          const cat = (r.category || 'deluxe').toLowerCase();
+          const catLabel = cat.charAt(0).toUpperCase() + cat.slice(1);
+          const amenities = (r.amenities || []).slice(0, 4);
+          const topAmenities = [r.size, r.bed, r.view, ...amenities].filter(Boolean).slice(0, 4);
+          return `
+            <div class="room-detail reveal" data-category="${cat}">
+              <div class="room-detail__image">
+                <img src="${r.image}" alt="${r.name}" loading="lazy">
+              </div>
+              <div class="room-detail__body">
+                <span class="room-detail__category">${catLabel}</span>
+                <h3 class="room-detail__name">${r.name}</h3>
+                <p class="room-detail__text">${r.description || ''}</p>
+                <div class="room-detail__amenities">
+                  ${topAmenities.map(a => `<span class="room-detail__amenity">${a}</span>`).join('')}
+                </div>
+                <div class="room-detail__footer">
+                  <div class="room-detail__price">$${Number(r.price).toLocaleString()} <span>/ night</span></div>
+                  <a href="booking.html?room=${r.type}" class="btn btn--primary" style="padding:12px 24px;font-size:0.7rem;">Book Now</a>
+                </div>
+              </div>
+            </div>`;
+        }).join('');
+
+        // Trigger reveal animations
+        roomsListEl.querySelectorAll('.room-detail').forEach(card => {
+          setTimeout(() => card.classList.add('revealed'), 100);
+        });
+
+        // Bind filter buttons
+        bindRoomFilters();
+      } catch (err) {
+        console.error('Failed to load rooms:', err);
+        roomsListEl.innerHTML = '<p style="text-align:center;color:#999;padding:60px 0;">Unable to load rooms. Please try again later.</p>';
+      }
+    }
+
+    function bindRoomFilters() {
+      const roomCards = document.querySelectorAll('.room-detail[data-category]');
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const filter = btn.getAttribute('data-filter');
+          roomCards.forEach(card => {
+            if (filter === 'all' || card.getAttribute('data-category') === filter) {
+              card.style.display = '';
+              setTimeout(() => card.classList.add('revealed'), 50);
+            } else {
+              card.style.display = 'none';
+            }
+          });
         });
       });
-    });
+    }
+
+    loadRoomsPage();
   }
 
   // --- Gallery Filter ---

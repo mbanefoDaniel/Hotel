@@ -87,7 +87,7 @@ module.exports = async function handler(req, res) {
         return res.status(400).json({ error: 'Invalid status' });
       }
 
-      await sql`UPDATE gift_cards SET status = ${newStatus} WHERE id = ${id}`;
+      await sql`UPDATE gift_cards SET status = ${newStatus}, updated_at = NOW() WHERE id = ${id}`;
       return res.status(200).json({ message: 'Gift card updated' });
     }
 

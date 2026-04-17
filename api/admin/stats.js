@@ -21,7 +21,8 @@ module.exports = async function handler(req, res) {
       roomCount,
       giftCardStats,
       recentBookings,
-      recentMessages
+      recentMessages,
+      lastChangeResult
     ] = await Promise.all([
       sql`SELECT
         COUNT(*) as total,
@@ -39,10 +40,19 @@ module.exports = async function handler(req, res) {
       sql`SELECT
         COUNT(*) as total,
         COALESCE(SUM(amount), 0) as revenue,
-        COUNT(*) FILTER (WHERE status = 'active') as active
+        COUNT(*) FILTER (WHERE status = 'active') as active,
+        COALESCE(SUM(amount) FILTER (WHERE status = 'redeemed'), 0) as redeemed_revenue
         FROM gift_cards`,
       sql`SELECT * FROM bookings ORDER BY created_at DESC LIMIT 5`,
-      sql`SELECT * FROM messages ORDER BY created_at DESC LIMIT 5`
+      sql`SELECT * FROM messages ORDER BY created_at DESC LIMIT 5`,
+      sql`SELECT GREATEST(
+        (SELECT COALESCE(MAX(GREATEST(created_at, COALESCE(updated_at, created_at))), '1970-01-01') FROM bookings),
+        (SELECT COALESCE(MAX(GREATEST(created_at, COALESCE(updated_at, created_at))), '1970-01-01') FROM rooms),
+        (SELECT COALESCE(MAX(GREATEST(created_at, COALESCE(updated_at, created_at))), '1970-01-01') FROM dining_reservations),
+        (SELECT COALESCE(MAX(created_at), '1970-01-01') FROM messages),
+        (SELECT COALESCE(MAX(created_at), '1970-01-01') FROM gift_cards),
+        (SELECT COALESCE(MAX(subscribed_at), '1970-01-01') FROM newsletter)
+      ) as last_change`
     ]);
 
     res.status(200).json({
@@ -52,7 +62,7 @@ module.exports = async function handler(req, res) {
           pending: parseInt(bookingStats[0].pending),
           confirmed: parseInt(bookingStats[0].confirmed)
         },
-        revenue: parseInt(revenueResult[0].total) || 0,
+        revenue: (parseInt(revenueResult[0].total) || 0) + (parseInt(giftCardStats[0].redeemed_revenue) || 0),
         messages: {
           total: parseInt(messageStats[0].total),
           unread: parseInt(messageStats[0].unread)
@@ -64,7 +74,8 @@ module.exports = async function handler(req, res) {
           total: parseInt(giftCardStats[0].total),
           revenue: parseInt(giftCardStats[0].revenue) || 0,
           active: parseInt(giftCardStats[0].active)
-        }
+        },
+        lastChange: lastChangeResult[0].last_change
       },
       recentBookings,
       recentMessages

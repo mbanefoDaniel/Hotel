@@ -118,9 +118,13 @@ module.exports = async function handler(req, res) {
         sender_email TEXT NOT NULL,
         sender_phone TEXT DEFAULT '',
         status TEXT DEFAULT 'active',
-        created_at TIMESTAMPTZ DEFAULT NOW()
+        created_at TIMESTAMPTZ DEFAULT NOW(),
+        updated_at TIMESTAMPTZ
       )
     `;
+
+    // Migrate: add updated_at to gift_cards if missing (for existing databases)
+    await sql`ALTER TABLE gift_cards ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ`;
 
     // Seed admin
     const existing = await sql`SELECT id FROM admins WHERE email = ${(process.env.ADMIN_EMAIL || 'admin@grandluxe.com').toLowerCase()} LIMIT 1`;

@@ -41,8 +41,10 @@
   const sidebarLinks = document.querySelectorAll('.admin-sidebar__link[data-section]');
   const sections = document.querySelectorAll('.admin-section');
   const pageTitle = document.getElementById('pageTitle');
+  let activeSection = 'dashboard';
 
   function showSection(sectionId) {
+    activeSection = sectionId;
     sections.forEach(s => s.classList.remove('active'));
     sidebarLinks.forEach(l => l.classList.remove('active'));
 
@@ -421,6 +423,13 @@
           <label class="contact-form__label">Amenities (comma separated)</label>
           <input class="contact-form__input" id="rmAmenities" value="${(room?.amenities || []).join(', ')}" placeholder="Mini Bar, Rain Shower, Smart TV">
         </div>
+        <div class="contact-form__group" style="display:flex;align-items:center;gap:12px;padding:8px 0;">
+          <label class="admin-toggle">
+            <input type="checkbox" id="rmAvailable" ${room?.available !== false ? 'checked' : ''}>
+            <span class="admin-toggle__slider"></span>
+          </label>
+          <label class="contact-form__label" for="rmAvailable" style="margin:0;cursor:pointer;">Available for Booking</label>
+        </div>
         <div class="admin-modal__actions">
           <button type="button" class="btn btn--outline-dark" onclick="closeModal()">Cancel</button>
           <button type="submit" class="btn btn--primary">${isEdit ? 'Save Changes' : 'Create Room'}</button>
@@ -442,7 +451,8 @@
         bed: document.getElementById('rmBed').value,
         view: document.getElementById('rmView').value,
         image: document.getElementById('rmImage').value,
-        amenities: document.getElementById('rmAmenities').value.split(',').map(s => s.trim()).filter(Boolean)
+        amenities: document.getElementById('rmAmenities').value.split(',').map(s => s.trim()).filter(Boolean),
+        available: document.getElementById('rmAvailable').checked
       };
 
       if (isEdit) {
@@ -725,7 +735,87 @@
     });
   }
 
+  // --- Auto-Refresh (Change Detection) ---
+  const POLL_INTERVAL = 10000; // 10 seconds
+  let lastFingerprint = null;
+  let pollTimer = null;
+  let isPollPaused = false;
+
+  function computeFingerprint(stats) {
+    // Create a lightweight string from all stat counts to detect ANY change
+    return [
+      stats.bookings.total,
+      stats.bookings.pending,
+      stats.bookings.confirmed,
+      stats.revenue,
+      stats.messages.total,
+      stats.messages.unread,
+      stats.subscribers,
+      stats.dining,
+      stats.rooms,
+      stats.giftCards ? stats.giftCards.total : 0,
+      stats.giftCards ? stats.giftCards.revenue : 0,
+      stats.giftCards ? stats.giftCards.active : 0,
+      stats.lastChange || ''
+    ].join('|');
+  }
+
+  async function pollForChanges() {
+    if (isPollPaused || document.hidden) return;
+    try {
+      const data = await apiGet('/admin/stats');
+      if (!data) return;
+
+      const fp = computeFingerprint(data.stats);
+      if (lastFingerprint !== null && fp !== lastFingerprint) {
+        // Data changed — refresh active section
+        refreshActiveSection();
+      }
+      lastFingerprint = fp;
+    } catch (e) {
+      // Silently ignore poll errors
+    }
+  }
+
+  function refreshActiveSection() {
+    switch (activeSection) {
+      case 'dashboard': loadDashboard(); break;
+      case 'bookings': loadBookings(); break;
+      case 'rooms': loadRooms(); break;
+      case 'dining': loadDining(); break;
+      case 'gift-cards': loadGiftCards(); break;
+      case 'messages': loadMessages(); break;
+      case 'newsletter': loadNewsletter(); break;
+    }
+    // Always refresh dashboard stats in background (unread badge, etc.)
+    if (activeSection !== 'dashboard') loadDashboard();
+  }
+
+  // Pause polling while modal is open to avoid overwriting forms
+  const modalObserver = new MutationObserver(() => {
+    isPollPaused = document.getElementById('adminModal').classList.contains('active');
+  });
+  modalObserver.observe(document.getElementById('adminModal'), { attributes: true, attributeFilter: ['class'] });
+
+  // Pause when tab is hidden, resume when visible
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && !isPollPaused) pollForChanges();
+  });
+
+  function startPolling() {
+    if (pollTimer) clearInterval(pollTimer);
+    pollTimer = setInterval(pollForChanges, POLL_INTERVAL);
+  }
+
   // --- Init ---
   loadDashboard();
+  // Seed initial fingerprint after first load
+  (async () => {
+    try {
+      const data = await apiGet('/admin/stats');
+      if (data) lastFingerprint = computeFingerprint(data.stats);
+    } catch (e) {}
+    startPolling();
+  })();
 
 })();
