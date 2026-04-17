@@ -353,7 +353,7 @@
 
   window.editRoom = async function (id) {
     const data = await apiGet('/rooms');
-    const room = data.rooms.find(r => r._id === id);
+    const room = data.rooms.find(r => String(r._id) === String(id));
     if (!room) return;
     showRoomModal(room);
   };
@@ -622,7 +622,7 @@
 
   window.viewMessage = async function (id) {
     const data = await apiGet('/contact');
-    const msg = data.messages.find(m => m._id === id);
+    const msg = data.messages.find(m => String(m._id) === String(id));
     if (!msg) return;
 
     // Mark as read
